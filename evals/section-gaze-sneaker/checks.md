@@ -1,0 +1,7 @@
+- Uses `cursor-gaze-video`; README names R04 and creativity L2.
+- Absolute mapping, starts at the middle frame, damping with dt, one seek in flight.
+- Touch: horizontal drag scrubs; mobile source is the smaller file.
+- Explain layer complete: eyebrow, headline (≤ 8 words), explainer, hint, HUD with a changing label.
+- The shoe is a generated scrub clip (start/end frame + prompt in the README), all-intra; no SVG or plain-shape shoe.
+- Fonts dealt with `type.mjs` (id in the README), not a generic face.
+- `check.mjs` exits 0 at 1440×900 and 390×844; reduced motion shows the poster frame.

@@ -1,0 +1,25 @@
+{
+  "name": "web-interaction-v2",
+  "version": "0.1.0",
+  "description": "Interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
+  "author": { "name": "teamespace", "url": "https://github.com/teamespace" },
+  "homepage": "https://github.com/teamespace/web-interaction-v2",
+  "repository": "https://github.com/teamespace/web-interaction-v2",
+  "license": "MIT",
+  "keywords": ["skills", "landing-page", "interaction", "animation", "scroll", "threejs", "openart", "awwwards"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Web Interaction v2",
+    "shortDescription": "Interactive landing pages from curated references.",
+    "longDescription": "Build one interactive section or a full landing page from 10 curated reference sites. A creativity dial (1–5) sets how far the result moves from the reference; one layout system keeps every section tidy and clear about what it explains; images and video come from OpenArt MCP, Google Flow or your own API keys.",
+    "developerName": "teamespace",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://github.com/teamespace/web-interaction-v2",
+    "defaultPrompt": [
+      "Build one section where the product turns to follow the cursor, creativity 2.",
+      "Make a full landing page with a scroll-driven process story and a draggable product shelf.",
+      "Build a section where clicking a part lifts it and shows its details."
+    ]
+  }
+}

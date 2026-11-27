@@ -1,0 +1,296 @@
+/* style.css — web-interaction-v2 starter
+ *
+ * Three blocks, in this order:
+ *   1. Brand tokens      change these for every build (palette, fonts)
+ *   2. Layout system     do NOT change per build: grid, spacing, type scale, motion durations.
+ *                        This is what keeps every section tidy and consistent.
+ *                        Rules: references/layout-system.md
+ *   3. Components        section shells, layout templates (data-layout), explain layer, HUD, hint
+ */
+
+/* ===================== 1. Brand tokens ===================== */
+:root {
+  --bg: #efe9df;            /* the ground: never plain #fff */
+  --bg-2: #e4dccd;          /* raised surface (cards, panels) */
+  --ink: #17130f;           /* text */
+  --accent: #d8432a;        /* the one colour that owns the page */
+  --accent-ink: #fff8ef;    /* text on accent */
+  /* Derived from ink, never a separate grey hex (keeps harmony when the palette changes) */
+  --ink-dim: color-mix(in oklab, var(--ink) 64%, transparent);
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+
+  /* Type: paste the block printed by `node scripts/type.mjs css <dealt id>` (and its <link> in index.html).
+     The starter ships one dealt pairing so it never renders a generic face. Never Inter, Roboto, Arial,
+     Helvetica, system-ui, Poppins, Montserrat, Space Grotesk… (references/typography.md). */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --display-stretch: 100%;
+  --display-case: none;
+  --display-leading: var(--lh-snug);
+  color-scheme: light;
+}
+
+/* ===================== 2. Layout system ===================== */
+:root {
+  /* Grid: 4 cols on phones, 8 on tablets, 12 on desktop */
+  --cols: 4;
+  --margin: 20px;
+  --gutter: 16px;
+  --maxw: 1600px;
+
+  /* Spacing scale: use only these */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px;
+  --section-pad: var(--s-8);
+
+  /* Type scale: 5 roles, max 4 used inside one section */
+  --t-display: clamp(48px, 8.2vw, 148px);
+  --t-h2: clamp(34px, 4.6vw, 76px);
+  --t-h3: clamp(20px, 1.8vw, 28px);
+  --t-body: clamp(16px, 1.15vw, 19px);
+  --t-label: 12px;
+  --lh-tight: .94;
+  --lh-snug: 1.12;
+  --lh-body: 1.5;
+  --track-label: .12em;
+
+  --radius-1: 6px; --radius-2: 14px; --radius-3: 28px;
+
+  /* Motion: one family of easings and durations for the whole site */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-1: .35s; --dur-2: .6s; --dur-3: .9s; --dur-4: 1.2s;
+
+  /* Stage height inside a section (the area the interaction lives in). On phones the copy,
+     stage and HUD fit one screen together, so the interaction and its explanation are seen at once. */
+  --stage-h: 46svh;
+}
+@media (min-width: 768px) {
+  :root { --cols: 8; --margin: 40px; --gutter: 20px; --section-pad: var(--s-9); --stage-h: min(72svh, 820px); }
+}
+@media (min-width: 1200px) {
+  :root { --cols: 12; --margin: clamp(48px, 4.4vw, 80px); --gutter: 24px; --section-pad: var(--s-10); }
+}
+
+/* ===================== 3. Base ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-body)/var(--lh-body) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;            /* clip, not hidden: hidden breaks position: sticky */
+}
+img, video, canvas, svg { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.full { grid-column: 1 / -1; }
+
+/* ---------- sections ---------- */
+.section { position: relative; padding-block: var(--section-pad); overflow: clip; }
+.section + .section { border-top: 1px solid var(--line); }
+
+/* Scroll-driven section: tall wrapper + sticky frame. Set --scroll-length per section (e.g. 400vh). */
+.section--pinned { height: var(--scroll-length, 300vh); padding-block: 0; overflow: visible; }
+.section--pinned > .sticky {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: grid; align-content: center; padding-block: var(--s-8);
+}
+
+/* ---------- explain layer (every interactive section has these slots) ---------- */
+.eyebrow {
+  font: 500 var(--t-label)/1.2 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.headline {
+  font: var(--display-weight) var(--t-h2)/var(--display-leading, var(--lh-snug)) var(--font-display);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-case, none);   /* bold/condensed pairings set uppercase */
+  text-wrap: balance;
+}
+.headline--display { font-size: var(--t-display); line-height: min(var(--lh-tight), var(--display-leading, 1)); letter-spacing: var(--display-tracking-xl); }
+.explainer { max-width: 42ch; color: var(--ink-dim); text-wrap: pretty; }
+.copy > * + * { margin-top: var(--s-5); }
+.copy > .eyebrow + .headline { margin-top: var(--s-4); }
+
+.cta {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  min-height: 48px; padding: 0 var(--s-5);
+  border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink);
+  font: 500 var(--t-body)/1 var(--font-body); text-decoration: none;
+  transition: transform var(--dur-1) var(--ease-spring);
+}
+.cta:hover { transform: translateY(-2px); }
+
+/* Affordance hint: tells the viewer what to do. Fades after the first real interaction (.is-used). */
+.hint {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-4); border-radius: 999px;
+  border: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 80%, transparent);
+  backdrop-filter: blur(8px);
+  font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase;
+  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+.hint.is-used { opacity: 0; transform: translateY(6px); pointer-events: none; }
+
+/* HUD: live state of the interaction (step label · progress · counter). Same place in every section. */
+.hud {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-4);
+  font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.hud__label { color: var(--ink); }
+.hud__bar { height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.hud__bar::after {
+  content: ""; position: absolute; inset: 0; background: var(--accent);
+  transform-origin: left; transform: scaleX(var(--p, 0));
+}
+.hud__count { font-variant-numeric: tabular-nums; }
+
+/* Stage: where the interaction lives (canvas, video, svg, images) */
+.stage { position: relative; height: var(--stage-h); min-height: 320px; }
+.stage > canvas, .stage > video, .stage > img.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A mouse drag on an <img> starts the browser's native image drag (pointercancel kills the swipe).
+   Markup also sets draggable="false" on stage/media images; pointer-kit.js bindDrag prevents it too. */
+.stage img, .media img { -webkit-user-drag: none; user-select: none; }
+.layer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ===================== Layout templates =====================
+ * Put data-layout on the .grid inside a section. Slots: .copy (eyebrow, headline, explainer, cta),
+ * .stage, .hud, .hint, .panel. Mobile (4 cols) stacks everything in reading order.
+ * See references/layout-system.md for the wireframes.
+ */
+[data-layout] > * { grid-column: 1 / -1; }
+[data-layout] { row-gap: var(--s-6); align-items: start; }
+
+/* split: copy left, stage right (data-flip puts the stage left) */
+@media (min-width: 768px) {
+  [data-layout="split"] { align-items: center; }
+  [data-layout="split"] > .copy  { grid-column: 1 / span 3; }
+  [data-layout="split"] > .stage { grid-column: 4 / -1; grid-row: 1 / span 2; }
+  [data-layout="split"] > .hud   { grid-column: 1 / span 3; }
+  [data-layout="split"][data-flip] > .copy, [data-layout="split"][data-flip] > .hud { grid-column: -4 / -1; }
+  [data-layout="split"][data-flip] > .stage { grid-column: 1 / -4; }
+}
+@media (min-width: 1200px) {
+  [data-layout="split"] > .copy, [data-layout="split"] > .hud { grid-column: 1 / span 4; }
+  [data-layout="split"] > .stage { grid-column: 6 / -1; }
+  [data-layout="split"][data-flip] > .copy, [data-layout="split"][data-flip] > .hud { grid-column: -5 / -1; }
+  [data-layout="split"][data-flip] > .stage { grid-column: 1 / -6; }
+}
+
+/* Stacked templates (header above the stage): the stage gives up the header's height,
+   so header + stage + HUD still fit one screen while the visitor interacts. */
+@media (min-width: 768px) {
+  [data-layout="center"], [data-layout="track"], [data-layout="panel"] { --stage-h: clamp(300px, calc(100svh - 440px), 680px); }
+}
+
+/* Picker row (variant cards, choice buttons): it sits inside .copy, after the explainer. On phones the
+   stage gives up the room for it so copy + picker + stage + HUD still fit one screen. */
+@media (max-width: 767px) {
+  [data-has-picker] { --stage-h: 40svh; }
+}
+
+/* center: header row (copy left, explainer right on desktop), stage full width, HUD under it */
+@media (min-width: 1200px) {
+  [data-layout="center"] > .copy { grid-column: 1 / span 7; }
+  [data-layout="center"] > .aside { grid-column: 9 / -1; align-self: end; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  [data-layout="center"] > .copy { grid-column: 1 / span 6; }
+}
+
+/* overlay: media full-bleed behind, copy bottom-left, HUD bottom row. Needs a scrim for contrast. */
+[data-layout="overlay"] { min-height: 100svh; align-content: end; padding-block: var(--s-8); position: relative; }
+[data-layout="overlay"] > .media { position: absolute; inset: 0; grid-column: auto; z-index: 0; }
+[data-layout="overlay"] > .media > * { width: 100%; height: 100%; object-fit: cover; }
+[data-layout="overlay"] > .media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in oklab, var(--bg) 92%, transparent) 0%, transparent 55%);
+}
+[data-layout="overlay"] > :not(.media) { position: relative; z-index: 1; }
+@media (min-width: 1200px) {
+  [data-layout="overlay"] > .copy { grid-column: 1 / span 7; }
+  [data-layout="overlay"] > .aside { grid-column: 9 / -1; align-self: end; }
+}
+
+/* panel: stage left, detail panel right (sticky on desktop) */
+@media (min-width: 1200px) {
+  [data-layout="panel"] > .copy  { grid-column: 1 / span 7; }
+  [data-layout="panel"] > .stage { grid-column: 1 / span 8; }
+  [data-layout="panel"] > .panel { grid-column: 9 / -1; grid-row: 2; position: sticky; top: var(--s-8); }
+  [data-layout="panel"] > .hud   { grid-column: 1 / span 8; }
+}
+.panel { background: var(--bg-2); border-radius: var(--radius-2); padding: var(--s-6); }
+
+/* chapters: pinned stage, caption slot bottom-left, HUD bottom row (use inside .section--pinned > .sticky) */
+/* copy sits at the top; caption + HUD always sit on the bottom rows of the frame */
+[data-layout="chapters"] { min-height: calc(100svh - 2 * var(--s-8)); grid-template-rows: 1fr auto auto; align-content: stretch; }
+[data-layout="chapters"] > .copy { align-self: start; }
+[data-layout="chapters"] > .stage { position: absolute; inset: 0; height: auto; grid-column: auto; z-index: 0; }
+[data-layout="chapters"] > :not(.stage) { position: relative; z-index: 1; }
+@media (min-width: 1200px) {
+  [data-layout="chapters"] > .copy { grid-column: 1 / span 5; }
+  [data-layout="chapters"] > .caption { grid-column: 1 / span 4; }
+}
+
+/* track: header row, full-bleed horizontal track (ignores margins), HUD below */
+[data-layout="track"] > .stage { grid-column: 1 / -1; margin-inline: calc(var(--margin) * -1); }
+@media (min-width: 1200px) {
+  [data-layout="track"] > .copy { grid-column: 1 / span 6; }
+  [data-layout="track"] > .aside { grid-column: 9 / -1; align-self: end; }
+}
+
+/* ---------- example object (delete together with the example section) ---------- */
+#example .stage { perspective: 1200px; }
+.example-object {
+  position: absolute; inset: 14% 18%; border-radius: var(--radius-3);
+  background: radial-gradient(120% 90% at 30% 20%, color-mix(in oklab, var(--accent) 55%, white), var(--accent) 60%, color-mix(in oklab, var(--accent) 70%, black));
+  box-shadow: 0 40px 80px -30px color-mix(in oklab, var(--ink) 45%, transparent);
+  will-change: transform;
+}
+
+/* ---------- reveal utility (main.js toggles .is-in once) ---------- */
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); transition-delay: var(--d, 0s); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- split.js output ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.split-visual .sw, .split-visual .sc { display: inline-block; }
+.split-visual .sl { display: block; overflow: hidden; }
+.split-visual .sl-in { display: inline-block; }
+
+/* ===================== reduced motion: a tidy static state ===================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .section--pinned { height: auto; }
+  .section--pinned > .sticky { position: relative; height: auto; min-height: 100svh; }
+}

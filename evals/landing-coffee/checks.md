@@ -1,0 +1,6 @@
+- Mode B with a section plan table (question answered, pattern, template, weight, trigger) in the brief and README.
+- `process-chapters` then `object-shelf`; at most two big moments; no two scroll-hijacking sections in a row.
+- Story clock drives a visible counter (grams, seconds) in the process chapters.
+- Creativity L4 is visible: the bag carried from the shelf or the process into the close (one recurring object).
+- Asset plan lists files, IDs, OpenArt models and an estimated credit cost, and asks before generating.
+- One explain-layer scheme across sections; `check.mjs` exits 0; mobile path is shorter.

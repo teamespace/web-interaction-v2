@@ -1,0 +1,4 @@
+- `object-shelf` with a new mechanic derived from it (not just bigger numbers), described in one sentence in the brief.
+- Still passes the layout system: slots on the grid, explain layer complete, ≤ 5 font sizes.
+- Wheel, drag with fling, keyboard arrows; reduced motion shows a tidy static row.
+- `check.mjs` exits 0.

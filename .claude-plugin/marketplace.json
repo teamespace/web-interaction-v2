@@ -1,0 +1,19 @@
+{
+  "name": "web-interaction-v2",
+  "description": "web-interaction-v2 0.1.0: interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
+  "owner": { "name": "teamespace" },
+  "plugins": [
+    {
+      "name": "web-interaction-v2",
+      "description": "Interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
+      "version": "0.1.0",
+      "source": "./",
+      "skills": ["./skills/web-interaction-v2"],
+      "author": { "name": "teamespace" },
+      "homepage": "https://github.com/teamespace/web-interaction-v2",
+      "repository": "https://github.com/teamespace/web-interaction-v2",
+      "license": "MIT",
+      "keywords": ["skills", "landing-page", "interaction", "animation", "scroll", "threejs", "openart", "awwwards"]
+    }
+  ]
+}
