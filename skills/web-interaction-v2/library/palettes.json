@@ -1,0 +1,3543 @@
+[
+ {
+  "id": "white-link-blue",
+  "name": "Sheet and biro",
+  "tags": [
+   "light-neutral",
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 2,
+   "software": 3,
+   "tech": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f4f4f4",
+   "ink": "#111111",
+   "accent": "#1a4be0",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 18.9,
+   "accentInk": 6.7,
+   "accentOnBg": 6.7
+  },
+  "fields": [
+   {
+    "bg": "#111111",
+    "ink": "#ffffff",
+    "contrast": 18.9
+   }
+  ],
+  "note": "White holds the whole page with black type, one grey for secondary lines and a pale grey step for tiles and inputs; the footer may invert to black. Blue is the colour of text links and the one button, and nothing else is tinted.",
+  "trades": [
+   "saas",
+   "devtool",
+   "fintech",
+   "law",
+   "clinic",
+   "retail"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "cool-white-slate",
+  "name": "Frost and slate",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 3,
+   "software": 2,
+   "tech": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#f7f9fa",
+   "bg-2": "#ecf0f2",
+   "ink": "#1f3038",
+   "accent": "#0d7480",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.981,
+   "c": 0.003,
+   "h": 229,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 12.9,
+   "accentInk": 5.5,
+   "accentOnBg": 5.2
+  },
+  "fields": [],
+  "note": "Cool white and one paler blue-grey step hold everything, with type in dark slate instead of black. Teal appears once per screen at most, as the primary button or one small detail beside the product photograph.",
+  "trades": [
+   "clinic",
+   "wellness",
+   "saas",
+   "fintech",
+   "law",
+   "hardware"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "rose-grey-green",
+  "name": "Rose grey, green",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#ebe5e3",
+   "bg-2": "#e1dad7",
+   "ink": "#2b2622",
+   "accent": "#0f7d45",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.926,
+   "c": 0.007,
+   "h": 39,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 12,
+   "accentInk": 5.2,
+   "accentOnBg": 4.2
+  },
+  "fields": [],
+  "note": "A single rosy grey covers the page from top to bottom with brown-black text and grey secondary lines; pictures keep the treatment section 0 deals, greyscale only where it deals black-and-white. Green appears only on the current-page link and on one button in the footer.",
+  "trades": [
+   "cafe",
+   "bakery",
+   "studio",
+   "wellness",
+   "wedding",
+   "retail"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "paper-grey-brass",
+  "name": "Newsprint and brass",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#e8e8e3",
+   "bg-2": "#dcdcd6",
+   "ink": "#181715",
+   "accent": "#bfb21a",
+   "accent-ink": "#181715"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.93,
+   "c": 0.007,
+   "h": 107,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 14.6,
+   "accentInk": 8.2,
+   "accentOnBg": 1.8
+  },
+  "fields": [
+   {
+    "bg": "#181715",
+    "ink": "#e8e8e3",
+    "contrast": 14.6
+   }
+  ],
+  "note": "Warm paper grey with near-black type holds the upper page, then whole sections flip to near-black with paper-grey type; no section is tinted. Brass yellow marks one small detail per screen, such as the button or a single word.",
+  "trades": [
+   "agency",
+   "studio",
+   "restaurant",
+   "workshop",
+   "law"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "stone-blueprint",
+  "name": "Stone and blueprint",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 2,
+   "software": 1,
+   "tech": 2
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#dfdedb",
+   "bg-2": "#d3d2ce",
+   "ink": "#26251e",
+   "accent": "#2456d6",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.901,
+   "c": 0.004,
+   "h": 91,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 11.4,
+   "accentInk": 6.2,
+   "accentOnBg": 4.6
+  },
+  "fields": [],
+  "note": "Stone paper carries the whole page with near-black and grey text. One image at a time is printed in the accent blue as its only ink, and the same blue fills the single button.",
+  "trades": [
+   "workshop",
+   "hardware",
+   "agency",
+   "studio",
+   "devtool"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "white-navy-tab",
+  "name": "Navy on white",
+  "tags": [
+   "light-neutral",
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 2
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f4f4f2",
+   "ink": "#1f2b4d",
+   "accent": "#f7941d",
+   "accent-ink": "#1f2b4d"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.9,
+   "accentInk": 6.1,
+   "accentOnBg": 2.3
+  },
+  "fields": [
+   {
+    "bg": "#05070a",
+    "ink": "#ffffff",
+    "contrast": 20.2
+   },
+   {
+    "bg": "#e3e1dc",
+    "ink": "#1f2b4d",
+    "contrast": 10.6
+   }
+  ],
+  "note": "Pure white pages with navy type sit between full-bleed photographs, opening on near-black and closing on a warm grey footer. Tangerine is one small tab or button, never larger than a thumbnail.",
+  "trades": [
+   "hotel",
+   "retail",
+   "consumer-product",
+   "clinic"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "three-stones",
+  "name": "Three stones",
+  "tags": [
+   "light-neutral",
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#eeecea",
+   "bg-2": "#e4e1dd",
+   "ink": "#333231",
+   "accent": "#5c6b54",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.944,
+   "c": 0.003,
+   "h": 68,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 10.9,
+   "accentInk": 5.7,
+   "accentOnBg": 4.8
+  },
+  "fields": [
+   {
+    "bg": "#cdc3b6",
+    "ink": "#333231",
+    "contrast": 7.4
+   }
+  ],
+  "note": "Three close stone tones share the interface: the lightest for the page, the middle one for panels, the darkest for a single band, all with charcoal type. Saturated colour is left to the photographs and their backdrops; the grey-green fills the button only.",
+  "trades": [
+   "hotel",
+   "wellness",
+   "wedding",
+   "studio",
+   "law",
+   "clinic"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "putty-black-teal",
+  "name": "Putty and black",
+  "tags": [
+   "light-neutral",
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3,
+   "tech": 1
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#dedad3",
+   "bg-2": "#d3cec6",
+   "ink": "#0a0a0a",
+   "accent": "#256f82",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.89,
+   "c": 0.01,
+   "h": 82,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 14.2,
+   "accentInk": 5.7,
+   "accentOnBg": 4.1
+  },
+  "fields": [],
+  "note": "Warm putty covers the page and pure black handles all type and the main shapes. The only tint in the interface is teal, used for the one button or a single marker placed near the photographs.",
+  "trades": [
+   "cafe",
+   "restaurant",
+   "workshop",
+   "studio",
+   "hardware",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "moss-sand",
+  "name": "Sand and moss",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#ddd6c6",
+   "bg-2": "#d2cab8",
+   "ink": "#2a2a26",
+   "accent": "#4f6238",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.877,
+   "c": 0.023,
+   "h": 87,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 10,
+   "accentInk": 6.7,
+   "accentOnBg": 4.6
+  },
+  "fields": [
+   {
+    "bg": "#3f5a2a",
+    "ink": "#ffffff",
+    "contrast": 7.8
+   }
+  ],
+  "note": "Sand grey holds the page with charcoal type, and one deep leaf-green band may close it. Moss green is reserved for buttons; brighter greens and blues arrive only through photographs.",
+  "trades": [
+   "cafe",
+   "bakery",
+   "hotel",
+   "wellness",
+   "restaurant",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "green-mat-chocolate",
+  "name": "Bone, green, chocolate",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#e5e1d8",
+   "bg-2": "#dad5ca",
+   "ink": "#2a1d17",
+   "accent": "#456f3a",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.91,
+   "c": 0.013,
+   "h": 87,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 12.5,
+   "accentInk": 5.9,
+   "accentOnBg": 4.5
+  },
+  "fields": [
+   {
+    "bg": "#456f3a",
+    "ink": "#ffffff",
+    "contrast": 5.9
+   }
+  ],
+  "note": "Bone ground with chocolate-brown text takes most of the page. The green is spent on one large flat block, about a third of a screen, and on the button; all other colour comes from photographs.",
+  "trades": [
+   "cafe",
+   "bakery",
+   "restaurant",
+   "hotel",
+   "retail"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "lunar-grey-bronze",
+  "name": "Lunar and bronze",
+  "tags": [
+   "dark-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 2,
+   "tech": 3,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#111111",
+   "bg-2": "#1c1c1c",
+   "ink": "#f2f2f2",
+   "accent": "#a08672",
+   "accent-ink": "#111111"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.178,
+   "c": 0,
+   "h": 90,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 16.9,
+   "accentInk": 5.5,
+   "accentOnBg": 5.5
+  },
+  "fields": [],
+  "note": "Soft black holds the page with panels one step lighter, white text and grey secondary lines, so photographs supply all the colour. Muted bronze goes on small markers and the one button only.",
+  "trades": [
+   "hardware",
+   "ai",
+   "fintech",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "blue-black-cornflower",
+  "name": "Night and sky blue",
+  "tags": [
+   "dark-neutral"
+  ],
+  "kinds": {
+   "software": 3,
+   "tech": 3,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#0a0d14",
+   "bg-2": "#131824",
+   "ink": "#e9edf3",
+   "accent": "#5ab9fc",
+   "accent-ink": "#0a0d14"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.159,
+   "c": 0.016,
+   "h": 267,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 16.5,
+   "accentInk": 9.1,
+   "accentOnBg": 9.1
+  },
+  "fields": [],
+  "note": "Blue-black ground and slate panels with silver-white text fill the page; no section changes colour. A sky blue marks the buttons and the links, nothing else.",
+  "trades": [
+   "ai",
+   "devtool",
+   "saas",
+   "fintech",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "green-black-bone",
+  "name": "Green-black and bone",
+  "tags": [
+   "dark-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 2,
+   "tech": 3,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#161c1a",
+   "bg-2": "#1f2725",
+   "ink": "#e3e2da",
+   "accent": "#9fc7b8",
+   "accent-ink": "#161c1a"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.22,
+   "c": 0.01,
+   "h": 173,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.3,
+   "accentInk": 9.3,
+   "accentOnBg": 9.3
+  },
+  "fields": [],
+  "note": "Bone type on green-black from top to bottom, with panels and drawn details barely lighter than the ground so photographs supply the colour. Pale jade is for the booking or contact button alone.",
+  "trades": [
+   "ai",
+   "devtool",
+   "hardware",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "black-crimson",
+  "name": "Black and crimson",
+  "tags": [
+   "dark-neutral",
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 1,
+   "tech": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#0a0a0a",
+   "bg-2": "#151515",
+   "ink": "#efefef",
+   "accent": "#b11226",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.145,
+   "c": 0,
+   "h": 90,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 17.2,
+   "accentInk": 7,
+   "accentOnBg": 2.8
+  },
+  "fields": [
+   {
+    "bg": "#efefef",
+    "ink": "#0a0a0a",
+    "contrast": 17.2
+   }
+  ],
+  "note": "Black with off-white text and mid-grey texture takes nearly the whole page, and the last sections may invert to off-white with black type. Deep crimson is scattered sparingly: a few characters in a heading, a slider fill, the one button.",
+  "trades": [
+   "game",
+   "hardware"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "forest-pale-lime",
+  "name": "Forest and lime",
+  "tags": [
+   "dark-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "software": 2,
+   "tech": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#0f1f10",
+   "bg-2": "#162a17",
+   "ink": "#ffffff",
+   "accent": "#c6f19d",
+   "accent-ink": "#0f1f10"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.22,
+   "c": 0.036,
+   "h": 146,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 17.2,
+   "accentInk": 13.5,
+   "accentOnBg": 13.5
+  },
+  "fields": [
+   {
+    "bg": "#000000",
+    "ink": "#ffffff",
+    "contrast": 21
+   },
+   {
+    "bg": "#ffffff",
+    "ink": "#0f1f10",
+    "contrast": 17.2
+   }
+  ],
+  "note": "Forest green, black and white sections alternate, with forest green holding the most; photographs stay in moss greens and stone browns. Pale lime sits on small squares only, such as arrow buttons and the closing wordmark.",
+  "trades": [
+   "game",
+   "devtool",
+   "ai"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "charcoal-room-sage",
+  "name": "Charcoal and sage",
+  "tags": [
+   "dark-neutral",
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 2,
+   "tech": 3
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold",
+   "calm"
+  ],
+  "tokens": {
+   "bg": "#1c1c1c",
+   "bg-2": "#262626",
+   "ink": "#f1f1ef",
+   "accent": "#8fa68e",
+   "accent-ink": "#1c1c1c"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.226,
+   "c": 0,
+   "h": 90,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 15.1,
+   "accentInk": 6.5,
+   "accentOnBg": 6.5
+  },
+  "fields": [
+   {
+    "bg": "#c8c5ba",
+    "ink": "#1c1c1c",
+    "contrast": 9.9
+   }
+  ],
+  "note": "Charcoal holds the page with off-white text, and one section may flip to a pale concrete tone with dark text. Colour comes from the photographs; grey sage is used for the single button and the active state of a control.",
+  "trades": [
+   "hardware",
+   "ai",
+   "fintech"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "warm-black-gold",
+  "name": "Warm black, gold",
+  "tags": [
+   "dark-neutral",
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 1,
+   "tech": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "refined",
+   "bold",
+   "calm"
+  ],
+  "tokens": {
+   "bg": "#0c0a08",
+   "bg-2": "#181512",
+   "ink": "#ffffff",
+   "accent": "#c9a45a",
+   "accent-ink": "#0c0a08"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.146,
+   "c": 0.006,
+   "h": 69,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 19.8,
+   "accentInk": 8.4,
+   "accentOnBg": 8.4
+  },
+  "fields": [],
+  "note": "Warm near-black fills the page and photographs sit bright against it, with pure white small type; panels warm to a brown-black. Gold is for one text link or small button per screen, never a field.",
+  "trades": [
+   "game",
+   "hardware",
+   "fintech"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "graphite-safety-orange",
+  "name": "Graphite and orange",
+  "tags": [
+   "mono-accent",
+   "dark-neutral"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 1,
+   "tech": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "precise",
+   "bold",
+   "technical",
+   "refined"
+  ],
+  "tokens": {
+   "bg": "#18191b",
+   "bg-2": "#222427",
+   "ink": "#eff0f1",
+   "accent": "#ff4a1f",
+   "accent-ink": "#18191b"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.213,
+   "c": 0.004,
+   "h": 264,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 15.4,
+   "accentInk": 5.2,
+   "accentOnBg": 5.2
+  },
+  "fields": [
+   {
+    "bg": "#eff0f1",
+    "ink": "#18191b",
+    "contrast": 15.4
+   }
+  ],
+  "note": "Graphite and cool light-grey sections alternate, graphite taking about two thirds, and photographs are chosen calm and low in colour so nothing competes (in full colour where the pictures carry the colour; greyscale only where section 0 deals black-and-white). Safety orange marks the buttons, one thick solid bar across the top of the page and the highlighted item in a list or chart.",
+  "trades": [
+   "hardware",
+   "devtool",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "soot-pale-lime",
+  "name": "Soot and lime",
+  "tags": [
+   "mono-accent",
+   "dark-neutral"
+  ],
+  "kinds": {
+   "software": 3,
+   "tech": 3,
+   "gaming": 1
+  },
+  "moods": [
+   "precise",
+   "bold",
+   "technical",
+   "refined"
+  ],
+  "tokens": {
+   "bg": "#0f0f0f",
+   "bg-2": "#1a1a1a",
+   "ink": "#ffffff",
+   "accent": "#dafa9c",
+   "accent-ink": "#0f0f0f"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.168,
+   "c": 0,
+   "h": 90,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 19.2,
+   "accentInk": 16.6,
+   "accentOnBg": 16.6
+  },
+  "fields": [
+   {
+    "bg": "#ffffff",
+    "ink": "#0f0f0f",
+    "contrast": 19.2
+   },
+   {
+    "bg": "#dafa9c",
+    "ink": "#0f0f0f",
+    "contrast": 16.6
+   }
+  ],
+  "note": "A soot-black opening and close bracket white middle sections, all in black, white and grey. Pale lime is the single action colour: every button, and at most one headline set in it on the dark ground.",
+  "trades": [
+   "devtool",
+   "ai",
+   "saas",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "plum-black-pink",
+  "name": "Plum-black and pink",
+  "tags": [
+   "mono-accent",
+   "dark-neutral"
+  ],
+  "kinds": {
+   "software": 1,
+   "tech": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "precise",
+   "bold",
+   "technical",
+   "refined"
+  ],
+  "tokens": {
+   "bg": "#0d060b",
+   "bg-2": "#1b0e17",
+   "ink": "#ffffff",
+   "accent": "#ff488b",
+   "accent-ink": "#0d060b"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.136,
+   "c": 0.018,
+   "h": 337,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 20,
+   "accentInk": 6.3,
+   "accentOnBg": 6.3
+  },
+  "fields": [
+   {
+    "bg": "#470c35",
+    "ink": "#ffffff",
+    "contrast": 15.3
+   },
+   {
+    "bg": "#ffffff",
+    "ink": "#101421",
+    "contrast": 18.4
+   }
+  ],
+  "note": "Near-black and plum at the top and bottom bracket a white middle with navy-black text. Hot pink is reserved for primary buttons, bars in charts and map markers; it never fills a section.",
+  "trades": [
+   "game",
+   "ai"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "white-signal-red",
+  "name": "Signal red, white",
+  "tags": [
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 2,
+   "tech": 1
+  },
+  "moods": [
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f2f2f2",
+   "ink": "#0a0a0a",
+   "accent": "#d92b21",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 19.8,
+   "accentInk": 4.9,
+   "accentOnBg": 4.9
+  },
+  "fields": [
+   {
+    "bg": "#000000",
+    "ink": "#ffffff",
+    "contrast": 21
+   }
+  ],
+  "note": "White ground, black text and paper grey for filled panels, with one full black band allowed. Signal red is the only colour in the interface: the button and a few solid blocks, never a word in a headline.",
+  "trades": [
+   "restaurant",
+   "retail",
+   "agency",
+   "consumer-product",
+   "hardware"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "white-mint-tiles",
+  "name": "Greys and mint",
+  "tags": [
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 3,
+   "tech": 3
+  },
+  "moods": [
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f3f3f3",
+   "ink": "#232323",
+   "accent": "#a1ffcb",
+   "accent-ink": "#232323"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 15.7,
+   "accentInk": 13.2,
+   "accentOnBg": 1.2
+  },
+  "fields": [
+   {
+    "bg": "#a1ffcb",
+    "ink": "#232323",
+    "contrast": 13.2
+   },
+   {
+    "bg": "#232323",
+    "ink": "#ffffff",
+    "contrast": 15.7
+   }
+  ],
+  "note": "White, near-black and two greys fill a board of flat tiles. Mint floods a few whole tiles (one statement, one figure, the closing call to action) and appears nowhere else.",
+  "trades": [
+   "saas",
+   "ai",
+   "fintech",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "cool-grey-cobalt",
+  "name": "Cool grey, cobalt",
+  "tags": [
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 1,
+   "software": 3,
+   "tech": 3
+  },
+  "moods": [
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#eef0f3",
+   "bg-2": "#e2e5ea",
+   "ink": "#0b0c0e",
+   "accent": "#1f2de6",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.954,
+   "c": 0.005,
+   "h": 258,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 17.1,
+   "accentInk": 8.2,
+   "accentOnBg": 7.1
+  },
+  "fields": [
+   {
+    "bg": "#1f2de6",
+    "ink": "#ffffff",
+    "contrast": 8.2
+   }
+  ],
+  "note": "Cool pale grey holds the page with near-black type and nothing else tinted. Cobalt starts as the button and one highlighted sentence, takes one whole section as a flat field with white text, then returns as a single button block.",
+  "trades": [
+   "devtool",
+   "saas",
+   "ai",
+   "fintech",
+   "hardware"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "offwhite-bottle-yellow",
+  "name": "Bottle ink, yellow",
+  "tags": [
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 1
+  },
+  "moods": [
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#f7f7f7",
+   "bg-2": "#ebebeb",
+   "ink": "#0d2a1c",
+   "accent": "#f6e016",
+   "accent-ink": "#0d2a1c"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.976,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 14.4,
+   "accentInk": 11.4,
+   "accentOnBg": 1.3
+  },
+  "fields": [
+   {
+    "bg": "#f6e016",
+    "ink": "#0d2a1c",
+    "contrast": 11.4
+   }
+  ],
+  "note": "Off-white ground with all type in a near-black bottle green instead of black. Yellow is the only saturated note: the button or one small object on most screens, and one later section that turns fully yellow.",
+  "trades": [
+   "bakery",
+   "cafe",
+   "retail",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "teal-on-paper",
+  "name": "Teal on paper",
+  "tags": [
+   "two-tone"
+  ],
+  "kinds": {
+   "service": 3,
+   "software": 2,
+   "tech": 2
+  },
+  "moods": [
+   "bold",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#f7f9f8",
+   "bg-2": "#ebf0ee",
+   "ink": "#06525c",
+   "accent": "#06525c",
+   "accent-ink": "#f7f9f8"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.98,
+   "c": 0.002,
+   "h": 165,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 8.4,
+   "accentInk": 8.4,
+   "accentOnBg": 8.4
+  },
+  "fields": [
+   {
+    "bg": "#06525c",
+    "ink": "#f7f9f8",
+    "contrast": 8.4
+   }
+  ],
+  "note": "Cool white paper and a single teal used for every word, shape and button, with no black anywhere. The accent is that same teal filled solid, for the button and for one inverted band with paper-coloured type.",
+  "trades": [
+   "clinic",
+   "law",
+   "wellness",
+   "fintech",
+   "saas"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "navy-pink",
+  "name": "Navy and pink",
+  "tags": [
+   "two-tone",
+   "single-field"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "classic",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#1a2039",
+   "bg-2": "#212846",
+   "ink": "#f9a3c0",
+   "accent": "#f9a3c0",
+   "accent-ink": "#1a2039"
+  },
+  "ground": {
+   "class": "deep",
+   "l": 0.251,
+   "c": 0.048,
+   "h": 272,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 8.4,
+   "accentInk": 8.4,
+   "accentOnBg": 8.4
+  },
+  "fields": [],
+  "note": "One navy field runs the entire page. Pink does everything else, from the name and headings to body text, and fills one solid button.",
+  "trades": [
+   "agency",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "blush-aubergine",
+  "name": "Blush and aubergine",
+  "tags": [
+   "two-tone"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "bold",
+   "classic",
+   "warm",
+   "friendly"
+  ],
+  "tokens": {
+   "bg": "#edccbe",
+   "bg-2": "#e8c2b2",
+   "ink": "#351a2b",
+   "accent": "#351a2b",
+   "accent-ink": "#edccbe"
+  },
+  "ground": {
+   "class": "tinted",
+   "l": 0.869,
+   "c": 0.042,
+   "h": 44,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 10.5,
+   "accentInk": 10.5,
+   "accentOnBg": 10.5
+  },
+  "fields": [
+   {
+    "bg": "#351a2b",
+    "ink": "#edccbe",
+    "contrast": 10.5
+   }
+  ],
+  "note": "Blush pink and dark aubergine alternate as full fields and serve as each other's text colour, in roughly equal shares. There is no third colour: the button is a solid block of whichever of the two is not the ground.",
+  "trades": [
+   "wedding",
+   "studio",
+   "agency",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "cobalt-on-sand",
+  "name": "Cobalt on sand",
+  "tags": [
+   "two-tone"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "bold",
+   "classic",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#e6dbc7",
+   "bg-2": "#ddd0b9",
+   "ink": "#062b8a",
+   "accent": "#062b8a",
+   "accent-ink": "#e6dbc7"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.895,
+   "c": 0.029,
+   "h": 83,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 8.9,
+   "accentInk": 8.9,
+   "accentOnBg": 8.9
+  },
+  "fields": [],
+  "note": "Sand paper and one cobalt do everything: text, drawings and solid shapes are all the same blue. The button is a cobalt block with sand-coloured type, and no black or second hue is used.",
+  "trades": [
+   "bakery",
+   "cafe",
+   "studio",
+   "retail",
+   "agency",
+   "workshop"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "oxblood-grey",
+  "name": "Oxblood and grey",
+  "tags": [
+   "two-tone"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "bold",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#e2e2e2",
+   "bg-2": "#d6d6d6",
+   "ink": "#7d0c14",
+   "accent": "#7d0c14",
+   "accent-ink": "#e2e2e2"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.913,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 8.4,
+   "accentInk": 8.4,
+   "accentOnBg": 8.4
+  },
+  "fields": [
+   {
+    "bg": "#7d0c14",
+    "ink": "#e2e2e2",
+    "contrast": 8.4
+   }
+  ],
+  "note": "Deep red text on grey paper holds most of the page, then pale grey text on a solid red field takes one long section and the footer. Photographs are chosen calm and low in colour so nothing breaks the pair (in full colour where the pictures carry the colour; greyscale only where section 0 deals black-and-white), and the button is a solid red block.",
+  "trades": [
+   "restaurant",
+   "law",
+   "agency",
+   "retail",
+   "studio"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "olive-on-bone",
+  "name": "Olive on bone",
+  "tags": [
+   "two-tone",
+   "earth"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "bold",
+   "classic",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#ecebe7",
+   "bg-2": "#e1dfd9",
+   "ink": "#38450f",
+   "accent": "#38450f",
+   "accent-ink": "#ecebe7"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.94,
+   "c": 0.005,
+   "h": 95,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 8.7,
+   "accentInk": 8.7,
+   "accentOnBg": 8.7
+  },
+  "fields": [
+   {
+    "bg": "#38450f",
+    "ink": "#ecebe7",
+    "contrast": 8.7
+   }
+  ],
+  "note": "A bone page with every word, large or small, in one olive green; the footer inverts to a solid olive field with bone text. Photography supplies all other colour, and the button is the same olive, filled.",
+  "trades": [
+   "restaurant",
+   "hotel",
+   "wellness",
+   "bakery",
+   "studio",
+   "law"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "burgundy-bubblegum",
+  "name": "Burgundy and bubblegum",
+  "tags": [
+   "two-tone"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#3d0012",
+   "bg-2": "#4d0519",
+   "ink": "#ff99d3",
+   "accent": "#ff99d3",
+   "accent-ink": "#3d0012"
+  },
+  "ground": {
+   "class": "deep",
+   "l": 0.23,
+   "c": 0.092,
+   "h": 11,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 8.9,
+   "accentInk": 8.9,
+   "accentOnBg": 8.9
+  },
+  "fields": [],
+  "note": "Deep burgundy is the ground for the whole page and bubblegum pink sets every word on it. The button and the active state of a control are solid pink with burgundy type; product photographs supply any other colour.",
+  "trades": [
+   "agency",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "bottle-green-gold",
+  "name": "Bottle green, gold",
+  "tags": [
+   "two-tone",
+   "earth"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "classic",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#133621",
+   "bg-2": "#1a4429",
+   "ink": "#f4d96c",
+   "accent": "#f4d96c",
+   "accent-ink": "#133621"
+  },
+  "ground": {
+   "class": "deep",
+   "l": 0.3,
+   "c": 0.056,
+   "h": 155,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 9.5,
+   "accentInk": 9.5,
+   "accentOnBg": 9.5
+  },
+  "fields": [],
+  "note": "Bottle green covers the page and warm gold sets all the type, with panels one step lighter than the ground. The button is solid gold with green text, and photographs are kept dark and warm so the pair is not disturbed.",
+  "trades": [
+   "restaurant",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "cobalt-field",
+  "name": "Cobalt field",
+  "tags": [
+   "single-field"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#0034eb",
+   "bg-2": "#002fd6",
+   "ink": "#ffffff",
+   "accent": "#e9e34a",
+   "accent-ink": "#111111"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.463,
+   "c": 0.269,
+   "h": 264,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 7.8,
+   "accentInk": 14,
+   "accentOnBg": 5.8
+  },
+  "fields": [],
+  "note": "One electric cobalt fills everything, with white and pale type; photographs keep their own colour and are shown large. A single yellow dot or button is the only other colour on the page.",
+  "trades": [
+   "agency",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "mustard-field",
+  "name": "Mustard and black",
+  "tags": [
+   "single-field"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "playful",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#e1ac10",
+   "bg-2": "#cd9d0f",
+   "ink": "#0b0b0b",
+   "accent": "#24338f",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.772,
+   "c": 0.156,
+   "h": 86,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 9.5,
+   "accentInk": 10.8,
+   "accentOnBg": 5.2
+  },
+  "fields": [],
+  "note": "One warm mustard field for the whole page with black ink only. Royal blue is the single interruption, kept to a sliver along one edge or one small button.",
+  "trades": [
+   "agency",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "carmine-field",
+  "name": "Carmine field",
+  "tags": [
+   "single-field"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "playful",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#9c1220",
+   "bg-2": "#8a101c",
+   "ink": "#ffffff",
+   "accent": "#ffd9dc",
+   "accent-ink": "#9c1220"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.444,
+   "c": 0.169,
+   "h": 24,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 8.3,
+   "accentInk": 6.4,
+   "accentOnBg": 6.4
+  },
+  "fields": [
+   {
+    "bg": "#2a2a2a",
+    "ink": "#ffffff",
+    "contrast": 14.4
+   }
+  ],
+  "note": "A deep red field bookends or fills the page, with white type and pale pink secondary lines; work shown in between sits on flat charcoal so it keeps its own colours. The button is a pale pink block with red type.",
+  "trades": [
+   "agency",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "pink-field-lime",
+  "name": "Bubblegum and lime",
+  "tags": [
+   "single-field"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#ff87ab",
+   "bg-2": "#ff739d",
+   "ink": "#0a0a0a",
+   "accent": "#def915",
+   "accent-ink": "#0a0a0a"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.765,
+   "c": 0.15,
+   "h": 2,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 8.8,
+   "accentInk": 16.7,
+   "accentOnBg": 1.9
+  },
+  "fields": [
+   {
+    "bg": "#0a0a0a",
+    "ink": "#ff87ab",
+    "contrast": 8.8
+   }
+  ],
+  "note": "A flat bubblegum pink field with black type from top to bottom. Fluorescent lime is the action colour only: the menu button, one highlighter swipe behind a word and the main button.",
+  "trades": [
+   "consumer-product",
+   "agency"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "sky-field-navy",
+  "name": "Sky and navy",
+  "tags": [
+   "single-field"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "playful",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#6bb4ee",
+   "bg-2": "#7dbdf0",
+   "ink": "#0e1822",
+   "accent": "#ff5a1f",
+   "accent-ink": "#0e1822"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.745,
+   "c": 0.112,
+   "h": 244,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 8,
+   "accentInk": 5.7,
+   "accentOnBg": 1.4
+  },
+  "fields": [
+   {
+    "bg": "#ffffff",
+    "ink": "#0e1822",
+    "contrast": 17.9
+   },
+   {
+    "bg": "#0e1822",
+    "ink": "#ffffff",
+    "contrast": 17.9
+   }
+  ],
+  "note": "Sky blue sits behind everything, white cards lie on top of it, and navy handles all text and the footer. Orange is for buttons and one highlighted word, so orange against blue is the single clash on the page.",
+  "trades": [
+   "consumer-product",
+   "agency"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "orange-field-black",
+  "name": "Orange and black",
+  "tags": [
+   "single-field",
+   "two-tone"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "playful",
+   "classic",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#ff7a1f",
+   "bg-2": "#ff8633",
+   "ink": "#050f16",
+   "accent": "#050f16",
+   "accent-ink": "#ff7a1f"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.724,
+   "c": 0.186,
+   "h": 48,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 7.4,
+   "accentInk": 7.4,
+   "accentOnBg": 7.4
+  },
+  "fields": [
+   {
+    "bg": "#ffffff",
+    "ink": "#050f16",
+    "contrast": 19.3
+   }
+  ],
+  "note": "Hot orange is the page: one flat field with blue-black type, flipping at a hard horizontal seam to a white section when the content needs a rest. The button is a solid block of the same blue-black with orange text, and every other colour comes from the objects shown.",
+  "trades": [
+   "agency",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "tobacco-olive",
+  "name": "Tobacco and olive",
+  "tags": [
+   "single-field",
+   "earth"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "playful",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#472913",
+   "bg-2": "#55321a",
+   "ink": "#e4e0cf",
+   "accent": "#525e1b",
+   "accent-ink": "#e4e0cf"
+  },
+  "ground": {
+   "class": "deep",
+   "l": 0.314,
+   "c": 0.056,
+   "h": 55,
+   "scheme": "dark"
+  },
+  "risk": "brown",
+  "field": false,
+  "contrast": {
+   "ink": 9.9,
+   "accentInk": 5.3,
+   "accentOnBg": 1.9
+  },
+  "fields": [
+   {
+    "bg": "#c79a3e",
+    "ink": "#2b170a",
+    "contrast": 6.6
+   },
+   {
+    "bg": "#525e1b",
+    "ink": "#e4e0cf",
+    "contrast": 5.3
+   }
+  ],
+  "note": "Tobacco brown fills the page with bone type, and photographs stay in browns and ochre. One olive block holds the main text or the button, and a single ochre band may break the brown once.",
+  "trades": [
+   "restaurant",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "poster-chapters",
+  "name": "Poster chapters",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#e6e0d2",
+   "bg-2": "#dcd5c5",
+   "ink": "#1a1a1a",
+   "accent": "#18bc42",
+   "accent-ink": "#1a1a1a"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.908,
+   "c": 0.02,
+   "h": 88,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 13.2,
+   "accentInk": 6.9,
+   "accentOnBg": 1.9
+  },
+  "fields": [
+   {
+    "bg": "#ed4b44",
+    "ink": "#0f0f0f",
+    "contrast": 5.2
+   },
+   {
+    "bg": "#1a1a1a",
+    "ink": "#e6e0d2",
+    "contrast": 13.2
+   },
+   {
+    "bg": "#18bc42",
+    "ink": "#1a1a1a",
+    "contrast": 6.9
+   },
+   {
+    "bg": "#f2c21a",
+    "ink": "#1a1a1a",
+    "contrast": 10.4
+   },
+   {
+    "bg": "#e6e0d2",
+    "ink": "#1a1a1a",
+    "contrast": 13.2
+   }
+  ],
+  "note": "Each chapter takes one flat field in turn (coral red, near-black, bone, green, yellow) with black or bone type and no tints between them. Green doubles as the accent for the one button when the ground is bone or black.",
+  "trades": [
+   "agency",
+   "game",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "blue-red-black",
+  "name": "Blue, red, black",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "service": 1,
+   "software": 1,
+   "tech": 1
+  },
+  "moods": [
+   "playful",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f3f3f3",
+   "ink": "#0a0a0a",
+   "accent": "#1f30e0",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 19.8,
+   "accentInk": 8.2,
+   "accentOnBg": 8.2
+  },
+  "fields": [
+   {
+    "bg": "#1f30e0",
+    "ink": "#ffffff",
+    "contrast": 8.2
+   },
+   {
+    "bg": "#ff3b1f",
+    "ink": "#0a0a0a",
+    "contrast": 5.6
+   },
+   {
+    "bg": "#0a0a0a",
+    "ink": "#ffffff",
+    "contrast": 19.8
+   },
+   {
+    "bg": "#050a5c",
+    "ink": "#ffffff",
+    "contrast": 17.4
+   }
+  ],
+  "note": "Three flat poster colours each own whole sections: electric blue, red-orange and black, with white for the areas that show the product. No tints sit between them, and blue is the button colour on white.",
+  "trades": [
+   "agency",
+   "devtool"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "charcoal-primaries",
+  "name": "Charcoal and primaries",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "playful",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#191919",
+   "bg-2": "#242424",
+   "ink": "#ffffff",
+   "accent": "#0c7866",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.213,
+   "c": 0,
+   "h": 90,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 17.6,
+   "accentInk": 5.4,
+   "accentOnBg": 3.3
+  },
+  "fields": [
+   {
+    "bg": "#d71e1e",
+    "ink": "#ffffff",
+    "contrast": 5.1
+   },
+   {
+    "bg": "#1e4bd7",
+    "ink": "#ffffff",
+    "contrast": 6.9
+   },
+   {
+    "bg": "#0c7866",
+    "ink": "#ffffff",
+    "contrast": 5.4
+   },
+   {
+    "bg": "#ffe927",
+    "ink": "#111111",
+    "contrast": 15.2
+   }
+  ],
+  "note": "A charcoal ground holds flat poster primaries assigned to whole panels: red, blue, teal green and yellow, each placed against a different one. Type is white, or black on yellow; teal green is the button colour on charcoal.",
+  "trades": [
+   "game",
+   "agency"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "ultramarine-yellow",
+  "name": "Ultramarine and yellow",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "service": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "playful",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#1423b8",
+   "bg-2": "#1220a6",
+   "ink": "#ffffff",
+   "accent": "#1fc27a",
+   "accent-ink": "#0a0a0a"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.385,
+   "c": 0.224,
+   "h": 267,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 10.7,
+   "accentInk": 8.5,
+   "accentOnBg": 4.6
+  },
+  "fields": [
+   {
+    "bg": "#1423b8",
+    "ink": "#ffffff",
+    "contrast": 10.7
+   },
+   {
+    "bg": "#000000",
+    "ink": "#ffffff",
+    "contrast": 21
+   },
+   {
+    "bg": "#f7dd47",
+    "ink": "#000000",
+    "contrast": 15.4
+   },
+   {
+    "bg": "#e9479f",
+    "ink": "#000000",
+    "contrast": 5.9
+   }
+  ],
+  "note": "Each section is one flat field in sequence: ultramarine, black, yellow, then ultramarine again, with white type on blue and black, and black type on yellow. Green is the only small accent and never grows larger than a button.",
+  "trades": [
+   "agency",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "candy-chapters",
+  "name": "Candy chapters",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "product": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#ffd249",
+   "bg-2": "#f5c63c",
+   "ink": "#0a0a0a",
+   "accent": "#f53fd6",
+   "accent-ink": "#0a0a0a"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.88,
+   "c": 0.156,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 13.7,
+   "accentInk": 6.2,
+   "accentOnBg": 2.2
+  },
+  "fields": [
+   {
+    "bg": "#ffd249",
+    "ink": "#0a0a0a",
+    "contrast": 13.7
+   },
+   {
+    "bg": "#ffffff",
+    "ink": "#0a0a0a",
+    "contrast": 19.8
+   },
+   {
+    "bg": "#ffc4ef",
+    "ink": "#0a0a0a",
+    "contrast": 13.6
+   },
+   {
+    "bg": "#a4f6f8",
+    "ink": "#0a0a0a",
+    "contrast": 16.1
+   },
+   {
+    "bg": "#f9a21f",
+    "ink": "#0a0a0a",
+    "contrast": 9.6
+   }
+  ],
+  "note": "Each section owns one flat candy colour: yellow first, then white, pink, cyan and orange, with all type in black. Magenta is kept for buttons alone.",
+  "trades": [
+   "consumer-product",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "orange-sky-lime",
+  "name": "Orange, sky, lime",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 1
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#ff8126",
+   "bg-2": "#ff8d3a",
+   "ink": "#111111",
+   "accent": "#de194b",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "field",
+   "l": 0.735,
+   "c": 0.18,
+   "h": 50,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": true,
+  "contrast": {
+   "ink": 7.6,
+   "accentInk": 4.8,
+   "accentOnBg": 1.9
+  },
+  "fields": [
+   {
+    "bg": "#ff8126",
+    "ink": "#111111",
+    "contrast": 7.6
+   },
+   {
+    "bg": "#4db3ff",
+    "ink": "#111111",
+    "contrast": 8.3
+   },
+   {
+    "bg": "#c5f53d",
+    "ink": "#111111",
+    "contrast": 14.8
+   },
+   {
+    "bg": "#161615",
+    "ink": "#f2f2f2",
+    "contrast": 16.2
+   }
+  ],
+  "note": "The page ground changes as you read: orange first, then sky blue, then acid lime at the end, with one near-black band between; type stays black on all three colours. Crimson is one small button per field.",
+  "trades": [
+   "consumer-product",
+   "agency"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "post-red-mustard",
+  "name": "Post red, mustard",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 2
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#e2dccf",
+   "bg-2": "#d7d0c1",
+   "ink": "#2a1110",
+   "accent": "#4a6f84",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.896,
+   "c": 0.019,
+   "h": 86,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 13,
+   "accentInk": 5.4,
+   "accentOnBg": 3.9
+  },
+  "fields": [
+   {
+    "bg": "#dc1928",
+    "ink": "#ffffff",
+    "contrast": 5
+   },
+   {
+    "bg": "#952625",
+    "ink": "#ffffff",
+    "contrast": 8.1
+   },
+   {
+    "bg": "#e0a912",
+    "ink": "#2a1110",
+    "contrast": 8.3
+   },
+   {
+    "bg": "#4a6f84",
+    "ink": "#ffffff",
+    "contrast": 5.4
+   },
+   {
+    "bg": "#e2dccf",
+    "ink": "#2a1110",
+    "contrast": 13
+   }
+  ],
+  "note": "Post red and bone alternate as full section fields, with red holding the opening and the close. Mustard, slate blue and maroon are kept for whole card frames, and slate blue also fills the one button.",
+  "trades": [
+   "agency",
+   "restaurant"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "mint-orange-grey",
+  "name": "Grey, mint, orange",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "service": 1,
+   "software": 1,
+   "tech": 1
+  },
+  "moods": [
+   "playful",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f5f5f5",
+   "ink": "#000000",
+   "accent": "#a7ff9c",
+   "accent-ink": "#000000"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 21,
+   "accentInk": 17.4,
+   "accentOnBg": 1.2
+  },
+  "fields": [
+   {
+    "bg": "#c5c5c5",
+    "ink": "#000000",
+    "contrast": 12.2
+   },
+   {
+    "bg": "#a7ff9c",
+    "ink": "#000000",
+    "contrast": 17.4
+   },
+   {
+    "bg": "#ff6831",
+    "ink": "#000000",
+    "contrast": 7.3
+   },
+   {
+    "bg": "#000000",
+    "ink": "#ffffff",
+    "contrast": 21
+   }
+  ],
+  "note": "Black on white to start, then whole sections flood with flat mid-grey, acid mint and orange in turn. Photographs inside a flooded section keep the treatment section 0 deals (black-and-white only where it deals that), and mint is also the button colour on white and black.",
+  "trades": [
+   "agency",
+   "saas"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "report-blocks",
+  "name": "Report blocks",
+  "tags": [
+   "flat-loud"
+  ],
+  "kinds": {
+   "service": 1,
+   "software": 1,
+   "tech": 1
+  },
+  "moods": [
+   "playful",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#ffffff",
+   "bg-2": "#f6f6f6",
+   "ink": "#000000",
+   "accent": "#fe7141",
+   "accent-ink": "#000000"
+  },
+  "ground": {
+   "class": "light",
+   "l": 1,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 21,
+   "accentInk": 7.7,
+   "accentOnBg": 2.7
+  },
+  "fields": [
+   {
+    "bg": "#fe7141",
+    "ink": "#000000",
+    "contrast": 7.7
+   },
+   {
+    "bg": "#d1ddd3",
+    "ink": "#000000",
+    "contrast": 15
+   },
+   {
+    "bg": "#f0ff1c",
+    "ink": "#000000",
+    "contrast": 19
+   },
+   {
+    "bg": "#000000",
+    "ink": "#f4f4f4",
+    "contrast": 19.1
+   }
+  ],
+  "note": "A white base with flat blocks of orange, sage, acid yellow and black assigned to whole modules: figure tiles, quote panels and chapter bands. Text is black on every colour and off-white on black, and orange is also the button colour.",
+  "trades": [
+   "agency",
+   "fintech"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "card-pastels",
+  "name": "Card pastels",
+  "tags": [
+   "pastel-fields"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 2,
+   "software": 1,
+   "tech": 1
+  },
+  "moods": [
+   "friendly",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#f7f7f5",
+   "bg-2": "#ebebe8",
+   "ink": "#000000",
+   "accent": "#d0106f",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.976,
+   "c": 0.003,
+   "h": 106,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 19.6,
+   "accentInk": 5.3,
+   "accentOnBg": 4.9
+  },
+  "fields": [
+   {
+    "bg": "#97cef6",
+    "ink": "#000000",
+    "contrast": 12.5
+   },
+   {
+    "bg": "#bbf697",
+    "ink": "#000000",
+    "contrast": 16.7
+   },
+   {
+    "bg": "#fed878",
+    "ink": "#000000",
+    "contrast": 15.3
+   },
+   {
+    "bg": "#6ef8fb",
+    "ink": "#000000",
+    "contrast": 16.5
+   }
+  ],
+  "note": "Neutral paper ground and black type, with each card or tile given its own flat pastel (sky, lime, amber or cyan), never two alike side by side. Magenta is reserved for the logo, the email address and text links.",
+  "trades": [
+   "agency",
+   "saas",
+   "consumer-product",
+   "studio"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "mint-pink-accounts",
+  "name": "Mint and pink",
+  "tags": [
+   "pastel-fields"
+  ],
+  "kinds": {
+   "product": 2,
+   "software": 2,
+   "tech": 2
+  },
+  "moods": [
+   "friendly",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#f8f8f8",
+   "bg-2": "#eeeeee",
+   "ink": "#0a0a0a",
+   "accent": "#1f6b3a",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.979,
+   "c": 0,
+   "h": 90,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 18.6,
+   "accentInk": 6.5,
+   "accentOnBg": 6.1
+  },
+  "fields": [
+   {
+    "bg": "#c3edce",
+    "ink": "#0a0a0a",
+    "contrast": 15.4
+   },
+   {
+    "bg": "#f8c7c9",
+    "ink": "#0a0a0a",
+    "contrast": 13.2
+   },
+   {
+    "bg": "#ffffff",
+    "ink": "#0a0a0a",
+    "contrast": 19.8
+   }
+  ],
+  "note": "Near-white base with black type; mint and pink are the only two colours and each stands for one side of the product. They first appear as small circles, then as full-screen section fields, and deep green is used only for the button.",
+  "trades": [
+   "fintech",
+   "saas",
+   "bakery",
+   "retail"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "swap-pastels",
+  "name": "Swapping pastels",
+  "tags": [
+   "pastel-fields"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 2,
+   "software": 1,
+   "tech": 1
+  },
+  "moods": [
+   "friendly",
+   "playful",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#c3d7e5",
+   "bg-2": "#d0e0eb",
+   "ink": "#141414",
+   "accent": "#0f5257",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.869,
+   "c": 0.029,
+   "h": 238,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 12.4,
+   "accentInk": 8.9,
+   "accentOnBg": 6
+  },
+  "fields": [
+   {
+    "bg": "#c3d7e5",
+    "ink": "#141414",
+    "contrast": 12.4
+   },
+   {
+    "bg": "#efd3da",
+    "ink": "#141414",
+    "contrast": 13.2
+   },
+   {
+    "bg": "#e6dccd",
+    "ink": "#141414",
+    "contrast": 13.6
+   },
+   {
+    "bg": "#cfd3cb",
+    "ink": "#141414",
+    "contrast": 12.1
+   },
+   {
+    "bg": "#f9cdbd",
+    "ink": "#141414",
+    "contrast": 12.7
+   }
+  ],
+  "note": "One flat pastel is the whole background and it swaps per project or chapter: pale sky, pink, sand, sage, peach. Type and one solid box stay near-black on all five, and dark teal is only for the button.",
+  "trades": [
+   "agency",
+   "studio",
+   "consumer-product",
+   "ai"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "blush-sage-slate",
+  "name": "Blush, sage, slate",
+  "tags": [
+   "pastel-fields",
+   "earth"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "friendly",
+   "playful",
+   "warm",
+   "classic",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#a6b3bc",
+   "bg-2": "#b2bdc5",
+   "ink": "#1c1c1c",
+   "accent": "#2c3620",
+   "accent-ink": "#e3e2da"
+  },
+  "ground": {
+   "class": "muddy",
+   "l": 0.759,
+   "c": 0.019,
+   "h": 238,
+   "scheme": "light"
+  },
+  "risk": "muddy",
+  "field": false,
+  "contrast": {
+   "ink": 7.9,
+   "accentInk": 9.8,
+   "accentOnBg": 5.9
+  },
+  "fields": [
+   {
+    "bg": "#a6b3bc",
+    "ink": "#1c1c1c",
+    "contrast": 7.9
+   },
+   {
+    "bg": "#b7c8be",
+    "ink": "#1c1c1c",
+    "contrast": 9.8
+   },
+   {
+    "bg": "#d6c4b8",
+    "ink": "#1c1c1c",
+    "contrast": 10.1
+   },
+   {
+    "bg": "#2c3620",
+    "ink": "#e3e2da",
+    "contrast": 9.8
+   }
+  ],
+  "note": "Slate blue-grey, sage and blush share the page as soft flat blocks, one per chapter or menu tile, with dark type; one deep olive block anchors the close with pale type. Olive is also the button colour, and photographs of sea and sky do the rest.",
+  "trades": [
+   "studio",
+   "wedding",
+   "agency",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "candy-on-black",
+  "name": "Candy on black",
+  "tags": [
+   "pastel-fields"
+  ],
+  "kinds": {
+   "software": 1,
+   "tech": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "friendly",
+   "playful"
+  ],
+  "tokens": {
+   "bg": "#000000",
+   "bg-2": "#0d0d0d",
+   "ink": "#ffffff",
+   "accent": "#93f1f7",
+   "accent-ink": "#000000"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0,
+   "c": 0,
+   "h": 0,
+   "scheme": "dark"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 21,
+   "accentInk": 16.2,
+   "accentOnBg": 16.2
+  },
+  "fields": [
+   {
+    "bg": "#9ae187",
+    "ink": "#000000",
+    "contrast": 13.5
+   },
+   {
+    "bg": "#93f1f7",
+    "ink": "#000000",
+    "contrast": 16.2
+   },
+   {
+    "bg": "#f3ea7a",
+    "ink": "#000000",
+    "contrast": 16.9
+   },
+   {
+    "bg": "#fbb65c",
+    "ink": "#000000",
+    "contrast": 11.9
+   },
+   {
+    "bg": "#b9e2ff",
+    "ink": "#000000",
+    "contrast": 15.4
+   }
+  ],
+  "note": "Black ground and dark photographs take nearly all of the surface. The only flat colour is a solid block behind each title, which takes a new candy pastel per project (mint, cyan, lemon, orange, sky); cyan is the default for the button.",
+  "trades": [
+   "game",
+   "ai"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "sky-sand",
+  "name": "Sky and sand",
+  "tags": [
+   "pastel-fields"
+  ],
+  "kinds": {
+   "product": 1,
+   "service": 2
+  },
+  "moods": [
+   "friendly",
+   "playful",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#cbe4f2",
+   "bg-2": "#bcdcee",
+   "ink": "#0a0a0a",
+   "accent": "#b0298f",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "tinted",
+   "l": 0.905,
+   "c": 0.033,
+   "h": 232,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 15,
+   "accentInk": 5.9,
+   "accentOnBg": 4.5
+  },
+  "fields": [
+   {
+    "bg": "#cbe4f2",
+    "ink": "#0a0a0a",
+    "contrast": 15
+   },
+   {
+    "bg": "#f1e3b5",
+    "ink": "#0a0a0a",
+    "contrast": 15.5
+   },
+   {
+    "bg": "#ffc013",
+    "ink": "#0a0a0a",
+    "contrast": 12.1
+   },
+   {
+    "bg": "#0a0a0a",
+    "ink": "#f2f2f2",
+    "contrast": 17.7
+   }
+  ],
+  "note": "Sky blue and sand yellow are the constant ground, each holding whole sections, with black text throughout. Saturated colour arrives only as small solid objects, and magenta is kept for the contact card and its button.",
+  "trades": [
+   "consumer-product",
+   "agency",
+   "studio"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "studio-grey",
+  "name": "Studio grey",
+  "tags": [
+   "photographic-neutral"
+  ],
+  "kinds": {
+   "product": 2,
+   "tech": 1
+  },
+  "moods": [
+   "refined",
+   "calm",
+   "precise"
+  ],
+  "tokens": {
+   "bg": "#a8a8aa",
+   "bg-2": "#b4b4b6",
+   "ink": "#0e0e0e",
+   "accent": "#1f5c49",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "muddy",
+   "l": 0.732,
+   "c": 0.003,
+   "h": 286,
+   "scheme": "light"
+  },
+  "risk": "muddy",
+  "field": false,
+  "contrast": {
+   "ink": 8.1,
+   "accentInk": 7.8,
+   "accentOnBg": 3.3
+  },
+  "fields": [
+   {
+    "bg": "#1b1b1c",
+    "ink": "#ffffff",
+    "contrast": 17.2
+   }
+  ],
+  "note": "One mid grey serves as both page and studio backdrop, so the photographed object seems to stand on the page itself; type is black and one black band comes late. Colour comes only from the product, and racing green is for the single button.",
+  "trades": [
+   "hardware",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "walnut-tan",
+  "name": "Walnut and tan",
+  "tags": [
+   "photographic-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 1,
+   "tech": 1,
+   "gaming": 1
+  },
+  "moods": [
+   "refined",
+   "calm",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#2b2216",
+   "bg-2": "#382d1e",
+   "ink": "#e4e2da",
+   "accent": "#bda38b",
+   "accent-ink": "#2b2216"
+  },
+  "ground": {
+   "class": "dark",
+   "l": 0.259,
+   "c": 0.025,
+   "h": 74,
+   "scheme": "dark"
+  },
+  "risk": "brown",
+  "field": false,
+  "contrast": {
+   "ink": 12.1,
+   "accentInk": 6.5,
+   "accentOnBg": 6.5
+  },
+  "fields": [
+   {
+    "bg": "#bda38b",
+    "ink": "#1c150d",
+    "contrast": 7.5
+   }
+  ],
+  "note": "Dark walnut holds the opening and the close with bone type, and the middle of the page may turn to flat tan around honey-lit photographs. There is no bright accent: tan is the fill for the one button on walnut.",
+  "trades": [
+   "hardware",
+   "game"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "warm-paper-walnut",
+  "name": "Warm paper and walnut",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#f7f3ec",
+   "bg-2": "#ede6da",
+   "ink": "#2a2622",
+   "accent": "#7a4a2c",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.965,
+   "c": 0.01,
+   "h": 82,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.6,
+   "accentInk": 7.4,
+   "accentOnBg": 6.7
+  },
+  "fields": [],
+  "note": "Warm off-white holds the page with brown-black type and one darker paper step for the visit panel and the goods cards. Walnut brown is the one button, the focus ring and the links; photographs carry the rest of the colour.",
+  "trades": [
+   "cafe",
+   "bakery",
+   "hotel",
+   "wedding",
+   "studio",
+   "retail"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "flour-terracotta",
+  "name": "Flour and terracotta",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 2
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#f6f1e7",
+   "bg-2": "#ebe3d4",
+   "ink": "#2b241e",
+   "accent": "#a3472b",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.959,
+   "c": 0.014,
+   "h": 85,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.6,
+   "accentInk": 6,
+   "accentOnBg": 5.3
+  },
+  "fields": [],
+  "note": "A flour-white ground with warm brown-black type and a sand step for panels. Terracotta red is the main button and the brand band, never a second fill; the photographs of ovens, tiles and bread bring the warmth.",
+  "trades": [
+   "bakery",
+   "cafe",
+   "restaurant",
+   "retail",
+   "workshop"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "linen-harbour",
+  "name": "Linen and harbour blue",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted"
+  ],
+  "tokens": {
+   "bg": "#f3f1ec",
+   "bg-2": "#e6e2d9",
+   "ink": "#1d2530",
+   "accent": "#2c5877",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.958,
+   "c": 0.007,
+   "h": 89,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.7,
+   "accentInk": 7.6,
+   "accentOnBg": 6.7
+  },
+  "fields": [],
+  "note": "Linen white with blue-black type and one greyer linen step for the booking form and the room cards. A muted harbour blue is the one button and the brand band; nothing else is tinted.",
+  "trades": [
+   "hotel",
+   "wellness",
+   "wedding",
+   "cafe",
+   "clinic"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "limewash-ochre",
+  "name": "Limewash and ochre",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#f4efe5",
+   "bg-2": "#e7dfcf",
+   "ink": "#29251e",
+   "accent": "#8c6418",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.953,
+   "c": 0.014,
+   "h": 85,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.3,
+   "accentInk": 5.3,
+   "accentOnBg": 4.6
+  },
+  "fields": [],
+  "note": "A limewashed off-white with near-black brown type and a straw step for panels. Ochre is the button and the focus ring, darkened so its white label reads; the ground stays quiet under warm photographs.",
+  "trades": [
+   "bakery",
+   "hotel",
+   "studio",
+   "workshop",
+   "restaurant"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "clay-pine",
+  "name": "Clay and pine",
+  "tags": [
+   "light-neutral",
+   "earth"
+  ],
+  "kinds": {
+   "product": 2,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm",
+   "classic"
+  ],
+  "tokens": {
+   "bg": "#efe9e0",
+   "bg-2": "#e2d9cb",
+   "ink": "#22261f",
+   "accent": "#2e5b44",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.936,
+   "c": 0.014,
+   "h": 78,
+   "scheme": "light"
+  },
+  "risk": "greige",
+  "field": false,
+  "contrast": {
+   "ink": 12.7,
+   "accentInk": 7.8,
+   "accentOnBg": 6.5
+  },
+  "fields": [],
+  "note": "Pale clay holds the page with green-black type and a darker clay step for panels. Pine green is the one button and may fill the brand band at the close; wood, stone and plants in the photographs match it.",
+  "trades": [
+   "wellness",
+   "hotel",
+   "cafe",
+   "workshop",
+   "studio"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "chalk-tomato",
+  "name": "Chalk and tomato",
+  "tags": [
+   "light-neutral",
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 2
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "precise",
+   "bold",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#f8f5ef",
+   "bg-2": "#ede7dc",
+   "ink": "#1f1b18",
+   "accent": "#b8381f",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.971,
+   "c": 0.009,
+   "h": 85,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 15.7,
+   "accentInk": 5.8,
+   "accentOnBg": 5.3
+  },
+  "fields": [],
+  "note": "Chalk white with near-black type and one warm step for the menu panel. Tomato red is the order button and the brand band and appears nowhere else; the menu stays black type on the ground.",
+  "trades": [
+   "restaurant",
+   "cafe",
+   "retail",
+   "bakery"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "plaster-rose",
+  "name": "Plaster and rose",
+  "tags": [
+   "light-neutral"
+  ],
+  "kinds": {
+   "product": 3,
+   "service": 3
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "warm"
+  ],
+  "tokens": {
+   "bg": "#f6f0eb",
+   "bg-2": "#ebe0d9",
+   "ink": "#2c2325",
+   "accent": "#9a3c4c",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.958,
+   "c": 0.009,
+   "h": 63,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 13.5,
+   "accentInk": 6.7,
+   "accentOnBg": 5.9
+  },
+  "fields": [],
+  "note": "Pale plaster with warm near-black type and a pinker plaster step for panels. A deep rose is the one button and the brand band; flowers and fabric in the photographs carry the softer colour.",
+  "trades": [
+   "wedding",
+   "retail",
+   "bakery",
+   "wellness",
+   "studio"
+  ],
+  "source": "rasya-taste-v4"
+ },
+ {
+  "id": "steel-orange",
+  "name": "Steel and orange",
+  "tags": [
+   "light-neutral",
+   "mono-accent"
+  ],
+  "kinds": {
+   "product": 3,
+   "tech": 1
+  },
+  "moods": [
+   "calm",
+   "refined",
+   "trusted",
+   "precise",
+   "bold"
+  ],
+  "tokens": {
+   "bg": "#eeeeeb",
+   "bg-2": "#e1e1dd",
+   "ink": "#1c1d1f",
+   "accent": "#c2501b",
+   "accent-ink": "#ffffff"
+  },
+  "ground": {
+   "class": "light",
+   "l": 0.948,
+   "c": 0.004,
+   "h": 106,
+   "scheme": "light"
+  },
+  "risk": null,
+  "field": false,
+  "contrast": {
+   "ink": 14.5,
+   "accentInk": 4.7,
+   "accentOnBg": 4.1
+  },
+  "fields": [],
+  "note": "Light steel grey with graphite type and one darker grey step for panels and the price rows. Workshop orange is the one button and the focus ring; tools and bikes in the photographs bring their own colour.",
+  "trades": [
+   "workshop",
+   "hardware",
+   "retail",
+   "consumer-product"
+  ],
+  "source": "rasya-taste-v4"
+ }
+]

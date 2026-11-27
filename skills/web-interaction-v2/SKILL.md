@@ -27,13 +27,14 @@ Contoh: *"/web-interaction-v2 mode=landing creativity=4 brand='Kopi Senja' patte
 
 1. **Yang kelihatan berat sering bukan berat.** Anjing 3D yang menoleh (R04) = video di-scrub. Scene kopi (R02) = geometri prosedural tanpa model. "Parallax" Superplay (R20) = satu kamera CSS 3D yang maju. Galeri melingkar Immortals (R19) = strip foto datar yang dibengkokkan. Pilih **teknik gerak** paling ringan yang hasilnya setara: CSS → Canvas 2D → video/sequence → Three.js → GLB.
 2. **Ringan di teknik, bukan di visual.** Subjek (produk, makanan, orang, hewan, tempat, gigi, alat) **selalu aset nyata**: di-generate lewat rute yang dipilih, aset user, atau Three.js PBR yang realistis kalau tidak ada generator. Tidak pernah digambar sendiri dengan SVG/CSS (R05 dan R18 yang memakai SVG justru dikritik tim: "buat lebih realistis"). SVG/CSS hanya untuk UI: garis, ikon UI, mask, grain, hit area.
-3. **Font tidak pernah generik.** Pairing di-*deal* dari library rasya-taste (`scripts/type.mjs`), bukan dipilih. Inter, Roboto, Poppins, Montserrat, Space Grotesk, Arial/Helvetica, system-ui = gagal `check.mjs`.
-4. **Satu mesin**: sumber progress (scroll, pointer, waktu) → jendela `range(p, a, b)` → easing → properti. Tabel range di `CONFIG` membuat koreografi gampang di-tweak.
-5. **Gerak berbasis waktu**: `damp(x, target, lambda, dt)` dan spring dengan `dt`, bukan `x += (t - x) * 0.1` per frame.
-6. **Lifecycle**: setiap section `defineSection` → jalan hanya saat terlihat → `renderStatic` untuk reduced-motion → `destroy`.
-7. **Interaksi harus menjelaskan sesuatu.** Explain layer (eyebrow, headline, explainer, hint, HUD) dan story contract wajib. Efek tanpa cerita = gagal, seindah apa pun.
-8. **Referensi hampir semua lupa reduced-motion dan touch** (R19 dan R20 tidak punya sama sekali). Di skill ini dua-duanya wajib.
-9. **Aset realistis dan konsisten** lebih penting daripada efek tambahan. API key tidak pernah ditulis ke file.
+3. **Font tidak pernah generik, ground tidak pernah kusam.** Pairing font dan palet di-*deal* dari library rasya-taste (`scripts/type.mjs`, `scripts/palette.mjs`), bukan dipilih. Inter, Roboto, Poppins, Montserrat, Space Grotesk, Arial/Helvetica, system-ui = gagal `check.mjs`. Ground berkomitmen (warna dalam yang jenuh, off-white bersih dengan tint, near-black, atau plate foto), tidak pernah beige/coklat/greige mid-tone yang keruh (`references/grounds.md`).
+4. **Scroll selalu bisa menggerakkan interaksi.** Setiap section interaktif adalah section pinned yang progress-nya dari scroll (`scrollDriver` di `kit.js`), lalu drag, cursor, panah, dan klik menjadi input tambahan yang menggeser posisi scroll lewat `seek`/`nudge`. Satu state, scrollbar selalu jujur, dan pengunjung yang hanya scroll tetap melihat seluruh cerita. Pengecualian hanya untuk interaksi yang memang reaksi langsung (cursor-gaze tetap ikut cursor), tetapi tetap punya jalur scroll.
+5. **Satu mesin**: sumber progress (scroll, pointer, waktu) → jendela `range(p, a, b)` → easing → properti. Tabel range di `CONFIG` membuat koreografi gampang di-tweak.
+6. **Gerak berbasis waktu**: `damp(x, target, lambda, dt)` dan spring dengan `dt`, bukan `x += (t - x) * 0.1` per frame.
+7. **Lifecycle**: setiap section `defineSection` → jalan hanya saat terlihat → `renderStatic` untuk reduced-motion → `destroy`.
+8. **Interaksi harus menjelaskan sesuatu.** Explain layer (eyebrow, headline, explainer, hint) dan story contract wajib, dan state saat ini harus terbaca: lewat HUD (stepper lengkap atau readout satu baris) atau caption di stage. Stepper/progress bar opsional. Efek tanpa cerita = gagal, seindah apa pun.
+9. **Referensi hampir semua lupa reduced-motion dan touch** (R19 dan R20 tidak punya sama sekali). Di skill ini dua-duanya wajib.
+10. **Aset realistis dan konsisten** lebih penting daripada efek tambahan. API key tidak pernah ditulis ke file.
 
 ## Alur kerja
 
@@ -54,9 +55,10 @@ Story:       Interaksi ini menunjukkan ___ dengan cara ___; pengunjung belajar _
 Pola:        <pattern-id> (Rxx) [+ pendukung]   Template: <split|center|overlay|panel|chapters|track>
 Teknik:      <Lite|Standard|Rich> — <alasan singkat>
 Look:        "Halaman ini terlihat seperti ____"  (kata benda konkret: artefak, tempat, tahun, publikasi)
-Palet:       --bg … --ink … --accent …  (+ aturan: satu warna menguasai halaman)
+Palet:       <id dari palette.mjs deal> — ground <light|tinted|dark|deep|field|plate>, --bg … --ink … --accent …
+             (satu warna menguasai halaman; cahaya dari arah ___; theme swap di section ___)
 Tipe:        <id dari type.mjs deal> — display <family> / body <family> / mono <family>
-Explain:     eyebrow · headline · explainer · hint · HUD (isi kalimatnya)
+Explain:     eyebrow · headline · explainer · hint ("Scroll or …") · state: HUD steps | readout | caption (apa yang diukur, nama, nilai + satuan)
 Aset:        file | ID | rute | perkiraan biaya
 ```
 
@@ -68,7 +70,9 @@ Ikuti `references/assets.md` lalu file rute (`assets-openart.md`, `assets-google
 ### 4. Build
 - Salin `assets/starter/` ke folder output: `index.html`, `style.css`, `motion-core.js`, `kit.js`, `main.js`, plus `pointer-kit.js` / `split.js` kalau pola memakainya. Helper yang sudah ada jangan ditulis ulang.
 - Font: `node scripts/type.mjs deal --kind <kind> --mood <m1,m2> --creativity <n>` → ambil yang pertama → `node scripts/type.mjs css <id> --kind <kind>`; tempel `<link>` ke `index.html` dan blok `:root` ke Brand tokens (`references/typography.md`).
+- Palet: `node scripts/palette.mjs deal --kind <kind> --mood <m1,m2> --creativity <n>` → ambil yang pertama → `node scripts/palette.mjs css <id>`; tempel blok `:root` (dan blok `[data-theme]` kalau ada swap) ke Brand tokens. Bangun ground dengan cahaya + grain (`.ground-lit`, `.ground-grain`), aturan di `references/grounds.md`. `--earthy` hanya kalau brand memang menuntut coklat/greige.
 - Ganti hanya blok **Brand tokens** di `style.css`. Blok **Layout system** tidak diubah (`references/layout-system.md`).
+- Section interaktif = `.section--pinned` + `scrollDriver` (`kit.js`; bab tidak rata: opsi `stops`); drag/keys/klik memanggil `seek`/`nudge`; `fitStage(ctx.el)` supaya frame muat 100svh. State terbaca lewat salah satu dari tiga bentuk HUD (`hud--steps`, `hud--readout`, atau caption `data-state-label`). Link keluar halaman ("← All sections") hanya di slot `.page-nav` (`references/layout-system.md` §1a, §4, §7).
 - Baca file pola di `patterns/<id>.md` (seluruhnya, ±200 baris). Pakai Markup + Inti kode sebagai titik awal, sesuaikan dengan level kreativitas (tabel "Level kreativitas" di file pola).
 - Satu section = satu `defineSection`. Semua angka penting di objek `CONFIG` di atas file, diberi komentar.
 - Mode A (satu section sebagai halaman sendiri): headline section memakai `<h1>` (kebanyakan Markup di file pola memakai `<h2>` karena ditulis sebagai section landing).
@@ -77,8 +81,8 @@ Ikuti `references/assets.md` lalu file rute (`assets-openart.md`, `assets-google
 - Konten tetap HTML asli; canvas/WebGL/video hanya lapisan visual.
 
 ### 5. Cek
-- `node scripts/check.mjs <build>` sampai 0 error, lalu **lihat** screenshot di `<build>/checks/`.
-- Buka di browser (preview/dev server atau server statis), coba interaksinya sungguhan di desktop dan ±390px, emulasikan reduced-motion kalau bisa.
+- `node scripts/check.mjs <build>` sampai 0 error, lalu **lihat** screenshot di `<build>/checks/`. Script menyajikan folder itu sendiri.
+- Buka di browser (server statis: `python3 -m http.server <port> --directory <build>`), coba interaksinya sungguhan di desktop dan ±390px, emulasikan reduced-motion kalau bisa. Jangan menulis `.claude/launch.json` atau file lain ke folder skill; build paralel memakai folder scratch dan port sendiri.
 - Jalankan checklist `references/quality-gate.md`.
 
 ### 6. Serahkan dan catat
@@ -92,7 +96,7 @@ Kalau sesi punya akses ke doc tim "Web Interaction Lab", tambahkan satu baris di
 ├── index.html      # explain layer + data-layout per section
 ├── style.css       # brand tokens + layout system (dari starter) + style section
 ├── motion-core.js  # salinan starter
-├── kit.js          # salinan starter (reveal, hint, HUD)
+├── kit.js          # salinan starter (reveal, hint, HUD, scrollDriver)
 ├── pointer-kit.js  # opsional
 ├── split.js        # opsional
 ├── main.js         # CONFIG + defineSection (mode B: sections/<nama>.js)
@@ -110,13 +114,15 @@ Kalau sesi punya akses ke doc tim "Web Interaction Lab", tambahkan satu baris di
 | `references/creativity.md` | Saat menentukan level dan menulis brief |
 | `references/layout-system.md` | Sebelum build: story contract, explain layer, grid, template |
 | `references/typography.md` | Sebelum build: deal pairing font (`scripts/type.mjs`, `library/type.json`) |
+| `references/grounds.md` | Sebelum build: deal palet (`scripts/palette.mjs`, `library/palettes.json`), ground, cahaya + grain, kontras, theme swap |
 | `references/three-realism.md` | Rung 3D, atau tidak ada generator: objek Three.js yang realistis |
 | `references/assets.md` | Saat merencanakan aset; lalu satu file rute: `assets-openart.md` / `assets-google-flow.md` / `assets-api.md` |
 | `references/full-landing.md` | Mode B |
 | `references/quality-gate.md` | Sebelum menyerahkan |
 | `assets/starter/*` | Titik awal setiap build |
-| `scripts/check.mjs` | Audit otomatis layout + runtime + font + placeholder |
+| `scripts/check.mjs` | Audit otomatis layout + runtime + font + placeholder + ground/kontras + HUD + pinned (frame muat 100svh, tidak ada elemen fixed di atas copy) |
 | `scripts/type.mjs` | Deal pairing font dan cetak `<link>` + token |
+| `scripts/palette.mjs` | Deal palet dan cetak token warna `:root` + theme swap per section |
 | `scripts/gen_image.py`, `scripts/gen_video.py` | Rute aset API key |
 | `scripts/media_prep.sh` | Post-process gambar/video (scrub all-intra, loop, frames, cutout, webp) |
 | `scripts/lint_patterns.mjs` | Untuk kontributor: validasi file pola baru |

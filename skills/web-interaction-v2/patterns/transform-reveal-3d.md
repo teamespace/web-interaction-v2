@@ -6,7 +6,7 @@
 | **Menjelaskan** | asal → produk: bahan mentah berubah jadi produk jadi ("ini memang dari ___") |
 | **Cocok untuk** | air kelapa / jus (buah → kaleng/botol), cokelat (buah kakao → batang), kopi (ceri → kantong biji), skincare (bunga/biji → botol serum), teh (daun → tin) |
 | **Template layout** | `chapters` (pinned, canvas WebGL transparan full-bleed di belakang, nama produk di caption, HUD baris bawah) |
-| **Trigger** | scroll (scrub) · cursor untuk tilt (desktop) |
+| **Trigger** | scroll (scrub) · ←/→ / PageUp/PageDown dan tombol chapter di HUD (menggeser posisi scroll) · cursor untuk tilt (desktop) |
 | **Teknik default** | Lite (ada generator video) — dua `scrub-clip` hasil generate di-scrub scroll · Standard (ada GLB/generator 3D) — Three.js PBR + range timeline tanpa GSAP; burst di-scrub, **tanpa** scroll lock |
 
 ## Story contract
@@ -19,7 +19,7 @@ eyebrow:   Fig. 03 — Where it starts
 headline:  Cracked open, straight into the can
 explainer: Scroll to open the coconut. Keep going and the can breaks out of it.
 hint:      Scroll
-hud:       Cracked open · ▬▬▬▬▬▬── · 062
+hud:       Fruit to can · Cracked open · 062%    steps: 01 Whole fruit · 02 Inside · 03 Burst · 04 Canned (tombol)
 ```
 
 ## Anatomi
@@ -30,8 +30,9 @@ hud:       Cracked open · ▬▬▬▬▬▬── · 062
 4. Burst (4–5.5u, di-scrub): progress window diubah jadi "burst clock" dalam detik R12 (0–2.8 s). Getar (amplitudo naik lalu turun), isi menghilang, dua belahan terlempar, produk pop dengan overshoot dan miring −60°.
 5. Nama produk di `.caption` naik dari mask (R12: judul mendarat 1.9–2.8 s, expo.out).
 6. Runway (5.5–6.5u): produk berputar 720°.
-7. HUD dari burst clock yang sama: label Whole fruit → Shaking → Cracked open → Canned, counter `000 → 034 → 062 → 100`.
-8. Sepanjang section: tilt mengikuti cursor (±15°); di touch, sway idle pelan.
+7. HUD `hud--steps` dari timeline yang sama: judul "Fruit to can" (apa yang diukur), label fase halus (Turning → Opening → Inside → Closing → Tilting → Shaking → Cracked open → Popping → Canned), nilai `000% → 034% → 062% → 100%` (seberapa jauh menuju kaleng, checkpoint R12), dan empat chapter bernama (Whole fruit · Inside · Burst · Canned) yang sekaligus tombol.
+8. Progress dari `scrollDriver(ctx.el, { steps: 4 })`. Tombol chapter dan ←/→ / PageUp/PageDown (saat section ter-pin) memanggil `drive.seek()` ke titik `land` chapter, jadi scroll tetap satu-satunya state dan smooth scroll ikut memutar timeline di antaranya.
+9. Sepanjang section: tilt mengikuti cursor (±15°); di touch, sway idle pelan.
 
 ## Angka dari referensi → CONFIG
 
@@ -50,7 +51,8 @@ hud:       Cracked open · ▬▬▬▬▬▬── · 062
 | Belah | x ∓1.35, 1.0–2.6 s, `power2.in` | 1–1.6 | |
 | Pop | scale 0→3, rot z 0→−60°, 1.3–2.7 s, `back.out(1.6)` | overshoot 1.2–2 | |
 | Judul produk | yPercent 115→0, .9 s `expo.out` di 1.9 s, stagger .035 dari tengah | | di kode tanpa split per huruf (rekomendasi) |
-| HUD | 4 label, counter 000→100, titik 0/34/62/100 | | dipasang ke waktu event R12: shake 0 s, burst 1.0 s, can 1.3 s, selesai 2.7 s |
+| HUD | 4 label, counter 000→100, titik 0/34/62/100 | | dipasang ke waktu event R12: shake 0 s, burst 1.0 s, can 1.3 s, selesai 2.7 s. Di sini counter diberi satuan `%` dan label fase dipecah per window `u` (rekomendasi) |
+| `chapters` [awal, land] (u) | — | land di dalam chapter | Whole fruit [0, 1] · Inside [1.5, 2.25] (hold) · Burst [3.5, 5] (produk sudah keluar) · Canned [5.5, 6.2]. Rekomendasi kami; batas mengikuti fase R12 |
 | Runway | rot 720°, 100vh (50vh mobile), scrub .6 | 360–720° | di kode berputar di sumbu Y supaya label terbaca (R12: Z) |
 | Tilt | ±15°, lerp `dt·3` | 6–15°, λ 2–5 | `damp(…, 3, dt)` |
 | Skala model | 12 desktop / 7 di ≤ 1025px | | `mobileScale` 7/12 |
@@ -105,8 +107,12 @@ Catatan rute: rung Lite **butuh start + end frame** di setiap clip, dan start `p
         <span class="hint" data-hint>Scroll</span>
       </div>
       <div class="caption"><p class="headline" data-name>Coconut water, canned</p></div>
-      <div class="hud"><span class="hud__label" data-hud-label>Whole fruit</span>
-        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>000</span></div>
+      <div class="hud hud--steps"><span class="hud__title">Fruit to can</span>
+        <span class="hud__label" data-hud-label aria-live="polite">Turning</span>
+        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>000%</span>
+        <ol class="hud__steps" aria-label="Chapters"><li><button type="button" data-go="0">Whole fruit</button></li>
+          <li><button type="button" data-go="1">Inside</button></li><li><button type="button" data-go="2">Burst</button></li>
+          <li><button type="button" data-go="3">Canned</button></li></ol></div>
     </div>
   </div>
 </section>
@@ -118,6 +124,11 @@ Catatan rute: rung Lite **butuh start + end frame** di setiap clip, dan start `p
   background: linear-gradient(to top, color-mix(in oklab, var(--bg) 80%, transparent), transparent 40%); }
 [data-section="origin"] .caption { overflow: clip; }
 [data-section="origin"] [data-name] { opacity: 0; will-change: transform; }
+/* chapter names in the HUD are buttons: the whole step (number + name) is the hit area */
+.hud__steps > li:has(button) { position: relative; padding-bottom: var(--s-2); }
+.hud__steps button { all: unset; cursor: pointer; }
+.hud__steps button::after { content: ""; position: absolute; inset: 0; }
+.hud__steps > li:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } /* li clips, so ring the li */
 ```
 
 ## Inti kode
@@ -126,8 +137,8 @@ Catatan rute: rung Lite **butuh start + end frame** di setiap clip, dan start `p
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { defineSection, stickyProgress, range, damp, lerp, ease } from './motion-core.js';
-import { hud, armHint, pad } from './kit.js';
+import { defineSection, range, damp, lerp, ease } from './motion-core.js';
+import { hud, armHint, scrollDriver, pad } from './kit.js';
 
 const D = Math.PI / 180, io = ease.inOutCubic; // GSAP power2.inOut = cubic
 const CONFIG = {
@@ -139,17 +150,18 @@ const CONFIG = {
   jitter: 0.018, jitterRot: 2, spin: 720, // R12: shake ±0.018 / ±1.6–2.2°; runway degrees
   tilt: 15, tiltFollow: 3, mobileScale: 7 / 12, // R12: pointer tilt degrees, lerp dt*3; model scale 7 vs 12
   wide: { shiftX: 0.2, scale: 0.75 }, // ≥1200 px: move the object right of the copy column and shrink it a little (ours)
-  labels: ['Whole fruit', 'Shaking', 'Cracked open', 'Canned'],
+  chapters: [[0, 1], [1.5, 2.25], [3.5, 5], [5.5, 6.2]], // [starts at u, land u] for Whole fruit · Inside · Burst · Canned
+  labels: [[0, 'Turning'], [0.5, 'Opening'], [2, 'Inside'], [2.5, 'Closing'], [3.5, 'Tilting'], [4, 'Shaking'],
+    [4.536, 'Cracked open'], [4.696, 'Popping'], [5.5, 'Canned']], // [from u, HUD label]; 4.536 / 4.696 u = burst 1.0 / 1.3 s
   counter: [[0, 1, 34], [1, 1.3, 62], [1.3, 2.7, 100]], // burst seconds [from, to] -> HUD counter (R12 checkpoints)
 };
 
 defineSection(document.querySelector('[data-section="origin"]'), (ctx) => {
   const stage = ctx.el.querySelector('.stage'), name = ctx.el.querySelector('[data-name]');
   const token = (v) => new THREE.Color(getComputedStyle(ctx.el).getPropertyValue(v).trim());
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); stage.append(renderer.domElement);
   renderer.setPixelRatio(Math.min(devicePixelRatio, ctx.small ? 1.5 : 2)); // R12 dpr [1, 2]
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; // R02 product-shot look
-  stage.append(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50); // fov: recommendation
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.add(new THREE.AmbientLight(0xffffff, 0.4)); // R12 ambient .4
@@ -161,20 +173,27 @@ defineSection(document.querySelector('[data-section="origin"]'), (ctx) => {
   let core = new THREE.Mesh(new THREE.CircleGeometry(0.92, 48), mat('--bg', { roughness: 0.1 }));
   let product = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.4, 48), mat('--accent', { metalness: 0.6, roughness: 0.3 }));
   core.rotation.y = Math.PI / 2; left.add(core); group.add(left, right, product); shake.add(group); tilt.add(shake); scene.add(tilt);
-  tilt.scale.setScalar(ctx.small ? CONFIG.mobileScale : 1);
   if (!CONFIG.model) ctx.el.dataset.placeholder = ''; // plain stand-ins never ship: check.mjs fails until a model/realistic parts are in
   if (CONFIG.model) new GLTFLoader().load(CONFIG.model, ({ scene: m }) => {
     const parts = ['left', 'right', 'core', 'product'].map((n) => m.getObjectByName(n));
     if (parts.includes(undefined)) return console.warn('origin.glb needs nodes left, right, core, product');
     group.clear(); [left, right, core, product] = parts; group.add(left, right, product);
-    if (core.parent !== left) left.attach(core);
-    if (ctx.reduced) api.renderStatic();
+    if (core.parent !== left) left.attach(core); if (ctx.reduced) api.renderStatic();
   });
-  let px = 0, py = 0, sp = 0;
-  const onMove = (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; };
+  let px = 0, py = 0, sp = 0; const onMove = (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; };
   if (ctx.fine) addEventListener('pointermove', onMove, { passive: true });
-  const setHud = hud(ctx.el), used = armHint(ctx.el);
-
+  const setHud = hud(ctx.el), used = armHint(ctx.el), drive = scrollDriver(ctx.el, { steps: CONFIG.chapters.length });
+  const at = (u, T) => T.findLastIndex(([a]) => u >= a); // index of the last row starting at or before u
+  const go = (i, u = CONFIG.chapters[i][1]) => ctx.reduced ? (pose(u, 0), renderer.render(scene, camera)) // not pinned: show that pose
+    : drive.seek(u / CONFIG.units); // otherwise buttons and keys only move the scroll; the timeline follows it
+  const onClick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); };
+  const onKey = (e) => {             // ←/→ and PageUp/PageDown step through chapters while the section is pinned
+    const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key], r = ctx.el.getBoundingClientRect();
+    const to = at(drive.p * CONFIG.units, CONFIG.chapters) + (d || 0);
+    if (!d || r.top > 1 || r.bottom < innerHeight - 1 || to < 0 || to >= CONFIG.chapters.length || e.target.closest('input, textarea, select')) return;
+    e.preventDefault(); go(to);      // first/last chapter: the key falls through and the page scrolls on
+  };
+  ctx.el.addEventListener('click', onClick); addEventListener('keydown', onKey);
   // Pure function of timeline units: scrolling back replays everything exactly, no lock, no GSAP.
   const pose = (u, t) => {
     const back = 1 - io(range(u, 2.5, 3.5)); // R12: hold 2–2.5u, then everything returns to rest
@@ -192,15 +211,13 @@ defineSection(document.querySelector('[data-section="origin"]'), (ctx) => {
     shake.position.set(Math.sin(t * 79) * amp * CONFIG.jitter, Math.sin(t * 61 + 2) * amp * CONFIG.jitter, 0); // ~0.04 s swings
     shake.rotation.z = Math.sin(t * 71 + 4) * amp * CONFIG.jitterRot * D;
     const n = CONFIG.counter.reduce((v, [a, b, to]) => (s > a ? v + (to - v) * range(s, a, b) : v), 0);
-    setHud(CONFIG.labels[s >= 1.3 ? 3 : s >= 1 ? 2 : s > 0 ? 1 : 0], n / 100, pad(Math.round(n), 3));
+    setHud(CONFIG.labels[at(u, CONFIG.labels)][1], n / 100, `${pad(Math.round(n), 3)}%`, at(u, CONFIG.chapters));
     name.style.opacity = range(s, 1.9, 2.8); // R12: the product name lands at 1.9 s over 0.9 s, expo.out
     name.style.transform = `translateY(${((1 - ease.outExpo(range(s, 1.9, 2.8))) * 115).toFixed(1)}%)`;
   };
-
   const api = {
     update(dt, t) {
-      sp = damp(sp, stickyProgress(ctx.el), CONFIG.follow, dt);
-      if (sp > 0.05) used();
+      if ((sp = damp(sp, drive.p, CONFIG.follow, dt)) > 0.05) used();
       pose(sp * CONFIG.units, t);
       const f = ctx.fine; // touch: slow idle sway (R02 wobble) instead of pointer tilt
       tilt.rotation.x = damp(tilt.rotation.x, f ? -py * CONFIG.tilt * D : Math.sin(t * 0.4) * 0.03, CONFIG.tiltFollow, dt);
@@ -212,13 +229,12 @@ defineSection(document.querySelector('[data-section="origin"]'), (ctx) => {
       renderer.setSize(w, h, false); camera.aspect = w / h;
       const wide = innerWidth >= 1200;   // keep the copy column (cols 1–5) clear: shift the projection, not the scene
       if (wide) camera.setViewOffset(w, h, -w * CONFIG.wide.shiftX, 0, w, h); else camera.clearViewOffset();
-      tilt.scale.setScalar(ctx.small ? CONFIG.mobileScale : wide ? CONFIG.wide.scale : 1);
-      camera.updateProjectionMatrix();
+      tilt.scale.setScalar(ctx.small ? CONFIG.mobileScale : wide ? CONFIG.wide.scale : 1); camera.updateProjectionMatrix();
       if (ctx.reduced) api.renderStatic();
     },
     renderStatic() { pose(CONFIG.burst[1], 0); renderer.render(scene, camera); }, // product out, halves aside, no shake
     destroy() {
-      removeEventListener('pointermove', onMove); renderer.dispose();
+      removeEventListener('pointermove', onMove); removeEventListener('keydown', onKey); ctx.el.removeEventListener('click', onClick); renderer.dispose();
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
     },
   };
@@ -230,14 +246,18 @@ Untuk GLB: part harus punya transform identitas di pivot belahnya, karena `pose(
 
 ## Mobile, touch & reduced-motion
 
-- Touch: scroll native menggerakkan timeline. Tilt cursor diganti sway idle (`sin(t·.3–.4)·.03` rad, angka wobble R02). Gyroscope R12 hanya di rung Rich, dengan `DeviceOrientationEvent.requestPermission()` di gesture pertama untuk iOS.
+- Touch: scroll native menggerakkan timeline; tombol chapter di HUD bisa di-tap (hit area seluruh `li`; di HP hanya chapter aktif yang bernama, yang lain tampil sebagai nomor). Keyboard: ←/→ dan PageUp/PageDown saat section ter-pin, `<button>` asli untuk Tab + Enter. Tilt cursor diganti sway idle (`sin(t·.3–.4)·.03` rad, angka wobble R02). Gyroscope R12 hanya di rung Rich, dengan `DeviceOrientationEvent.requestPermission()` di gesture pertama untuk iOS.
 - HP: skala 7/12 (R12), DPR cap 1.5. R12 memendekkan runway ke 50vh di mobile; di sini cukup perkecil `--scroll-length` lewat media query, karena timeline berbasis `p`.
-- Reduced-motion: `renderStatic` → pose akhir (produk sudah keluar, belahan di samping, tanpa getar/tilt/spin), HUD "Canned · 100", nama produk tampil. Section tidak lagi pinned (CSS starter). R12 tidak menghormati reduced-motion untuk sekuens 3D.
+- Reduced-motion: `renderStatic` → pose akhir (produk sudah keluar, belahan di samping, tanpa getar/tilt/spin), HUD "Fruit to can · Canned · 100%" dengan chapter Canned aktif, nama produk tampil. Section tidak pinned di mode ini, jadi tombol chapter langsung menggambar pose `land` chapter itu (still, tanpa getar) alih-alih `seek`. Section tidak lagi pinned (CSS starter). R12 tidak menghormati reduced-motion untuk sekuens 3D.
 - Off-screen: `defineSection` menghentikan render (R12: `frameloop` "never" saat tidak terlihat).
-- WebGL gagal: tangkap error dari `new THREE.WebGLRenderer`, taruh `<img class="fill" src="assets/origin-end.webp" alt="">` di `.stage`, dan biarkan HUD di "Canned · 100".
+- WebGL gagal: tangkap error dari `new THREE.WebGLRenderer`, taruh `<img class="fill" src="assets/origin-end.webp" alt="">` di `.stage`, dan biarkan HUD di "Canned · 100%".
 
 ## Jebakan
 
+- **Tombol yang memutar timeline sendiri.** Kalau tombol chapter atau panah menganimasikan `pose()` langsung, scroll dan tampilan berbeda state; scroll sedikit dan objek meloncat. Semua input lain hanya `drive.seek()`, smooth scroll yang memutar timeline di antaranya.
+- **`seekStep` membagi rata.** `drive.seekStep(i)` mendarat di `i / (N − 1)`; fase R12 tidak rata (burst di 4–5.5u dari 6.5u), jadi pola ini memakai `seek(land / units)` per chapter dan menghitung chapter aktif dari `u`, bukan dari `drive.step`.
+- **Panah global memerangkap keyboard.** Ambil ←/→ dan PageUp/PageDown hanya saat section ter-pin penuh dan masih ada chapter tujuan; di ujung, biarkan browser scroll keluar.
+- **HUD tanpa arti.** Counter `062` saja tidak menjelaskan apa pun: selalu `hud__title` ("Fruit to can"), satuan (`%`), dan nama chapter.
 - **Scroll lock (R12)**: scroll dikunci ±2.7 s saat burst. User yang scroll cepat merasa "nyangkut"; scroll balik mengunci lagi untuk reverse; `lenis.scrollTo(…, { lock: true })` belum terbukti di semua browser; pin harus diubah ke `position: fixed` supaya iOS tidak loncat. Karena itu default di sini burst di-scrub. Kalau tetap memakai lock (L4–L5): lewati di reduced-motion, batasi ≤ 2.7 s, jangan kunci keyboard, dan uji scroll balik.
 - State berbasis waktu tidak bisa diturunkan dari posisi scroll, jadi R12 memaksa `scrollRestoration = 'manual'` + `scrollTo(0)` saat mount. Versi scrub adalah fungsi murni `p`, refresh di tengah halaman tetap benar.
 - Model berat: `coconut.glb` 4.65 MB tanpa Draco/KTX2, HDRI 1.67 MB. Budget model ≤ 2 MB; `RoomEnvironment` gratis.

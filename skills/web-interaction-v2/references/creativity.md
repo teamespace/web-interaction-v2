@@ -23,7 +23,7 @@ Dial ini **tidak pernah** melonggarkan tiga hal: layout system (`layout-system.m
 | **Plafon teknik** (tangga ringan → berat) | sama dengan referensi atau lebih ringan | lebih ringan kalau setara | sesuai kebutuhan cerita | boleh naik satu anak tangga | boleh WebGL/shader kustom |
 | **Template layout** | template default pola | template default pola | template mana pun dari `layout-system.md` | template + 1 elemen yang keluar grid secara sengaja (full-bleed, overlap type) | komposisi bebas di atas grid, tetap lolos audit |
 | **Tipografi** (di-deal, `typography.md`) | pairing rasya-taste, mood calm/trusted | pairing rasya-taste sesuai mood brief | pairing rasya-taste, display di hero | + display ekspresif, kontras skala ekstrem (display ≥ 2× h2) | type ikut interaksi (axis wdth/wght, split, kinetic) |
-| **Palet** (theme yang berganti per varian/state boleh di semua level **kalau referensinya melakukannya**, mis. R01) | warna produk + netral | 1 accent yang memiliki halaman | dominan 1 warna + aksen tajam, ground bertekstur | warna state/varian menguasai seluruh halaman (theme di `<html>`), juga untuk pola yang referensinya tidak berganti warna | warna bagian dari mekanik (mis. berubah oleh scroll/cursor) |
+| **Palet** (di-deal: `palette.mjs deal --kind <k> --mood <m> --creativity <n>`, `grounds.md`; theme yang berganti per varian/state boleh di semua level **kalau referensinya melakukannya**, mis. R01) | deal ground light/dark, warna produk sebagai aksen | deal, 1 accent yang memiliki halaman | deal, dominan 1 warna + aksen tajam, ground dibangun dengan cahaya + grain, theme swap dari `fields` palet | dealer boleh memberi palet **field** (seluruh halaman satu warna jenuh); warna state/varian menguasai halaman (theme di `<html>`) | dealer memprioritaskan field/flat-loud; warna bagian dari mekanik (mis. berubah oleh scroll/cursor) |
 | **Amplitudo gerak** (jarak, rotasi, overshoot) | ×1.0 referensi | ×1.0 | ×0.8–1.2 | ×1.2–1.5 | bebas, tetap ada state tenang |
 | **Ambisi aset** (selalu generate) | still produk realistis di latar polos + cutout | still realistis yang konsisten | art direction dengan sumber konkret ("terlihat seperti ___"), still + cutout | still + video (scrub/loop) hasil generate | aset sebagai mekanik (sequence, depth map, video scrub multi-arah) |
 | **Copy** | deskriptif | deskriptif + klaim | klaim + bahasa brand | headline bernada kampanye | headline boleh bermain dengan interaksi |
@@ -45,5 +45,6 @@ Dial ini **tidak pernah** melonggarkan tiga hal: layout system (`layout-system.m
 - Lolos `scripts/check.mjs` (grid, overlap, ukuran teks) dan checklist `quality-gate.md`.
 - Reduced-motion dan touch punya jalur sendiri.
 - Font di-deal dari `library/type.json`, tidak pernah generik (lolos cek font `check.mjs`).
+- Palet di-deal dari `library/palettes.json`; tidak ada muddy ground (beige/coklat/greige mid-tone) di level mana pun, kecuali brand menuntutnya (`--earthy` + cahaya + grain).
 - Subjek selalu aset nyata (generate / aset user / Three.js PBR), tidak pernah digambar SVG/CSS.
 - Budget aset di `quality-gate.md` tetap berlaku. L5 boleh memakai budget mode landing untuk satu section.

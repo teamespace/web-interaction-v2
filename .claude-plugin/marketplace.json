@@ -1,12 +1,12 @@
 {
   "name": "web-interaction-v2",
-  "description": "web-interaction-v2 0.1.0: interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
+  "description": "web-interaction-v2 0.2.0: interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
   "owner": { "name": "teamespace" },
   "plugins": [
     {
       "name": "web-interaction-v2",
       "description": "Interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./",
       "skills": ["./skills/web-interaction-v2"],
       "author": { "name": "teamespace" },

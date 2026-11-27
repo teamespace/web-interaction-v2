@@ -24,6 +24,8 @@ python3 scripts/gen_image.py --provider openai --transparent --size 1024x1536 \
 # varian konsisten dari gambar pertama (edit dengan referensi)
 python3 scripts/gen_image.py --provider openai --ref <build>/assets/raw/jar.png \
   --prompt "Same jar, same angle, same light. Only the label colour changes to deep green." --out <build>/assets/raw/jar-green.png
+# what did the edit really change? white = changed pixels; only the label may be white
+scripts/media_prep.sh diff <build>/assets/raw/jar.png <build>/assets/raw/jar-green.png <build>/assets/raw/jar-green-diff.png
 
 # Gemini (Nano Banana), rasio via --aspect
 python3 scripts/gen_image.py --provider gemini --aspect 16:9 --prompt "..." --out <build>/assets/raw/plate.webp

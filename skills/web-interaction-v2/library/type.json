@@ -25,13 +25,17 @@
    "tracking": -0.035,
    "trackingXl": -0.045,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Geist",
    "w": [
     400,
-    600
+    500
    ]
   },
   "mono": {
@@ -43,7 +47,10 @@
   },
   "suits": "developer tools, AI, infrastructure, fintech: exact, plain and fast",
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Geist: the v0/Vercel default; reads as generated software UI"
  },
  {
   "id": "host",
@@ -69,13 +76,17 @@
    "tracking": -0.035,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    300,
+    800
+   ]
   },
   "text": {
    "family": "Host Grotesk",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "software, studios and agencies that want a quiet, exact page",
@@ -87,7 +98,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "instrument",
@@ -118,13 +130,17 @@
    "tracking": -0.028,
    "trackingXl": -0.036,
    "scale": 1.04,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    700
+   ]
   },
   "text": {
    "family": "Instrument Sans",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     75,
@@ -140,7 +156,10 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Instrument Sans: fine body face, too plain and too common as display (text only)"
  },
  {
   "id": "mona",
@@ -171,13 +190,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 0.96,
-   "letters": "wdth"
+   "letters": "wdth",
+   "wght": [
+    200,
+    900
+   ]
   },
   "text": {
    "family": "Mona Sans",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     75,
@@ -193,7 +216,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "hanken",
@@ -218,13 +242,17 @@
    "tracking": -0.03,
    "trackingXl": -0.038,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Hanken Grotesk",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "clinics, law, advice, agencies: friendly and trusted without a trace of tech",
@@ -236,7 +264,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "schibsted",
@@ -261,13 +290,17 @@
    "tracking": -0.035,
    "trackingXl": -0.042,
    "scale": 0.98,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    900
+   ]
   },
   "text": {
    "family": "Schibsted Grotesk",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "media, agencies, services that want a sturdy editorial voice",
@@ -279,7 +312,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "onest",
@@ -304,13 +338,17 @@
    "tracking": -0.035,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Onest",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "software and services that want an even, open and readable page",
@@ -322,7 +360,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "funnel",
@@ -348,13 +387,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 0.98,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    300,
+    800
+   ]
   },
   "text": {
    "family": "Funnel Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "consumer apps and products with a friendly, bright voice",
@@ -366,7 +409,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "manrope",
@@ -392,13 +436,17 @@
    "tracking": -0.035,
    "trackingXl": -0.045,
    "scale": 0.97,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    800
+   ]
   },
   "text": {
    "family": "Manrope",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "fintech, data and AI products: clean geometric forms, open numbers",
@@ -410,7 +458,10 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Manrope: Tailwind-template geometric, no voice at display size"
  },
  {
   "id": "plex",
@@ -439,13 +490,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 0.98,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    700
+   ]
   },
   "text": {
    "family": "IBM Plex Sans",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     85,
@@ -461,7 +516,8 @@
   },
   "suits": "developer tools, security, data infrastructure: engineered and sober",
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "sora",
@@ -486,13 +542,17 @@
    "tracking": -0.035,
    "trackingXl": -0.045,
    "scale": 0.9,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    800
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "games, web3-free fintech, hardware: a wide, geometric face with a clear text partner",
@@ -504,7 +564,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "archivo",
@@ -534,13 +595,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 0.9,
-   "letters": "wdth"
+   "letters": "wdth",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Archivo",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     62,
@@ -556,13 +621,16 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "anybody",
   "class": "wide",
   "kinds": {
-   "gaming": 2
+   "gaming": 3,
+   "product": 1,
+   "tech": 1
   },
   "moods": [
    "playful",
@@ -579,17 +647,21 @@
     150
    ],
    "tech": 400,
-   "stretch": "115%",
+   "stretch": "130%",
    "tracking": -0.02,
    "trackingXl": -0.03,
    "scale": 0.86,
-   "letters": "wdth"
+   "letters": "wdth",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Onest",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "game studios and esports: a wide, energetic headline over a calm text face",
@@ -601,7 +673,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 3
  },
  {
   "id": "bricolage",
@@ -632,20 +705,24 @@
     100
    ],
    "tech": 400,
-   "stretch": "96%",
+   "stretch": "88%",
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    800
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
-  "suits": "consumer products and brands with character, studios, kitchens that sell online",
+  "suits": "consumer products and brands with character, studios, kitchens that sell online: narrow, ink-trapped grotesque (opsz + wdth)",
   "place": "soft",
   "mono": {
    "family": "DM Mono",
@@ -655,7 +732,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "red-hat",
@@ -680,13 +758,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    300,
+    900
+   ]
   },
   "text": {
    "family": "Red Hat Text",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "trades, finance advice, health and schools: steady and approachable",
@@ -698,7 +780,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "gabarito",
@@ -723,13 +806,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 0.98,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    900
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "consumer apps and casual games: round and friendly",
@@ -742,7 +829,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "chivo",
@@ -766,13 +854,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 0.96,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Chivo",
    "w": [
     400,
-    600
+    500
    ]
   },
   "mono": {
@@ -784,7 +876,8 @@
   },
   "suits": "developer and data tools: grotesk with a matching mono",
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "outfit",
@@ -810,13 +903,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Outfit",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "apps and consumer brands: clean geometric forms",
@@ -829,7 +926,10 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Outfit: Tailwind-template geometric, no voice at display size"
  },
  {
   "id": "epilogue",
@@ -855,13 +955,17 @@
    "tracking": -0.035,
    "trackingXl": -0.045,
    "scale": 0.97,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Epilogue",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "platforms, tools and games studios: a sharp, slightly condensed grotesk",
@@ -873,7 +977,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "familjen",
@@ -899,13 +1004,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    700
+   ]
   },
   "text": {
    "family": "Familjen Grotesk",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "software with an editorial edge, creative tools",
@@ -917,7 +1026,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "urbanist",
@@ -943,13 +1053,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Urbanist",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "apps, fintech and consumer software: soft geometric forms",
@@ -961,7 +1075,10 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Urbanist: Tailwind-template geometric, no voice at display size"
  },
  {
   "id": "reddit",
@@ -986,13 +1103,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    900
+   ]
   },
   "text": {
    "family": "Reddit Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "platforms, communities and AI tools: open and even",
@@ -1004,7 +1125,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "suse",
@@ -1029,13 +1151,17 @@
    "tracking": -0.03,
    "trackingXl": -0.04,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "SUSE",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "infrastructure, security and developer platforms: firm, slightly technical",
@@ -1047,7 +1173,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "albert",
@@ -1072,13 +1199,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Albert Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "shops, studios and small services: one quiet sans in two weights",
@@ -1091,7 +1222,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "figtree",
@@ -1116,13 +1248,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    300,
+    900
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "friendly shops, studios and services",
@@ -1135,7 +1271,8 @@
    ]
   },
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "work-sans",
@@ -1159,13 +1296,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Work Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "bike shops, studios, trades: sturdy and plain",
@@ -1179,7 +1320,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "rethink",
@@ -1203,13 +1345,17 @@
    "tracking": -0.025,
    "trackingXl": -0.035,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    800
+   ]
   },
   "text": {
    "family": "Rethink Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "florists, studios, small shops: soft and readable",
@@ -1223,7 +1369,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "instrument-sans",
@@ -1248,13 +1395,17 @@
    "tracking": -0.02,
    "trackingXl": -0.03,
    "scale": 1,
-   "letters": null
+   "letters": null,
+   "wght": [
+    400,
+    700
+   ]
   },
   "text": {
    "family": "Instrument Sans",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     75,
@@ -1272,7 +1423,10 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Instrument Sans: fine body face, too plain and too common as display (text only)"
  },
  {
   "id": "instrument-serif",
@@ -1302,7 +1456,7 @@
    "family": "Instrument Sans",
    "w": [
     400,
-    600
+    500
    ],
    "wdth": [
     75,
@@ -1319,7 +1473,10 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Instrument Serif: the default editorial serif of AI landing pages and of this skill's own starter"
  },
  {
   "id": "fraunces",
@@ -1357,13 +1514,17 @@
    "tracking": -0.02,
    "trackingXl": -0.028,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "bakeries, roasters, food and homeware brands: a soft, warm serif",
@@ -1377,7 +1538,10 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Fraunces: the default \"warm serif\" of AI builds; recognisable even with SOFT/WONK"
  },
  {
   "id": "newsreader",
@@ -1406,13 +1570,17 @@
    "tracking": -0.018,
    "trackingXl": -0.025,
    "scale": 1.06,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    800
+   ]
   },
   "text": {
    "family": "Hanken Grotesk",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "bookshops, guesthouses, advisers, schools: a calm text serif",
@@ -1426,7 +1594,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "source-serif",
@@ -1453,13 +1622,17 @@
    "tracking": -0.02,
    "trackingXl": -0.026,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    900
+   ]
   },
   "text": {
    "family": "Libre Franklin",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "law, finance, health, schools, bookshops: sober and readable",
@@ -1473,7 +1646,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "garamond",
@@ -1498,13 +1672,17 @@
    "tracking": -0.012,
    "trackingXl": -0.018,
    "scale": 1.12,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    800
+   ]
   },
   "text": {
    "family": "Jost",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "wine rooms, bookshops, old guesthouses, patisseries: classical and quiet",
@@ -1518,7 +1696,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "literata",
@@ -1547,13 +1726,17 @@
    "tracking": -0.02,
    "trackingXl": -0.026,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    900
+   ]
   },
   "text": {
    "family": "Figtree",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "bookshops, libraries, cafes with a reading corner: made for reading",
@@ -1567,7 +1750,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "lora",
@@ -1591,13 +1775,17 @@
    "tracking": -0.015,
    "trackingXl": -0.02,
    "scale": 1.02,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    700
+   ]
   },
   "text": {
    "family": "Nunito Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "roasters, bakeries and delis: warm, brushed serif forms",
@@ -1611,7 +1799,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "besley",
@@ -1636,13 +1825,17 @@
    "tracking": -0.02,
    "trackingXl": -0.026,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    900
+   ]
   },
   "text": {
    "family": "Albert Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "cafes, bakeries and bars: a warm, slightly slab serif",
@@ -1656,7 +1849,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "vollkorn",
@@ -1680,13 +1874,17 @@
    "tracking": -0.015,
    "trackingXl": -0.02,
    "scale": 1.04,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    900
+   ]
   },
   "text": {
    "family": "Work Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "bakeries, delis and bookshops: dark, sturdy, bread-like serif",
@@ -1700,7 +1898,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "zilla",
@@ -1735,7 +1934,7 @@
    "family": "Rethink Sans",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "workshops, bike shops, outfitters and trades: a friendly slab",
@@ -1749,7 +1948,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 2
  },
  {
   "id": "nunito",
@@ -1773,13 +1973,17 @@
    "tracking": -0.02,
    "trackingXl": -0.03,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    1000
+   ]
   },
   "text": {
    "family": "Nunito",
    "w": [
     400,
-    600
+    500
    ]
   },
   "suits": "cafes, bakeries, kids and wellbeing: rounded and easy",
@@ -1793,7 +1997,8 @@
   },
   "monoAdded": true,
   "source": "rasya-taste-v4",
-  "expressive": false
+  "expressive": false,
+  "character": 1
  },
  {
   "id": "young-serif",
@@ -1835,7 +2040,8 @@
   },
   "suits": "food, drink and homeware brands that want a fat, friendly serif headline",
   "source": "wiv2",
-  "expressive": true
+  "expressive": true,
+  "character": 2
  },
  {
   "id": "dm-serif",
@@ -1877,7 +2083,10 @@
   },
   "suits": "fashion, beauty, hospitality: high-contrast display over a plain sans",
   "source": "wiv2",
-  "expressive": true
+  "expressive": true,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "DM Serif Display: template display serif, same role as Playfair Display"
  },
  {
   "id": "gloock",
@@ -1918,7 +2127,8 @@
   },
   "suits": "galleries, launches and premium products: sharp, inky display serif",
   "source": "wiv2",
-  "expressive": true
+  "expressive": true,
+  "character": 3
  },
  {
   "id": "syne",
@@ -1944,7 +2154,11 @@
    "tracking": -0.02,
    "trackingXl": -0.03,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    400,
+    800
+   ]
   },
   "text": {
    "family": "Manrope",
@@ -1962,7 +2176,10 @@
   },
   "suits": "studios, festivals and culture brands: an odd, wide display with a clean partner",
   "source": "wiv2",
-  "expressive": true
+  "expressive": true,
+  "character": 1,
+  "aiDefault": true,
+  "aiDefaultWhy": "Syne: the default \"creative agency\" wide face of AI builds"
  },
  {
   "id": "unbounded",
@@ -1986,7 +2203,11 @@
    "tracking": -0.02,
    "trackingXl": -0.03,
    "scale": 1,
-   "letters": "wght"
+   "letters": "wght",
+   "wght": [
+    200,
+    900
+   ]
   },
   "text": {
    "family": "Onest",
@@ -2004,7 +2225,8 @@
   },
   "suits": "games, toys, sweets and events: a round, wide, loud headline",
   "source": "wiv2",
-  "expressive": true
+  "expressive": true,
+  "character": 2
  },
  {
   "id": "anton",
@@ -2025,8 +2247,8 @@
    ],
    "tech": 400,
    "stretch": "100%",
-   "tracking": 0.0,
-   "trackingXl": 0.0,
+   "tracking": 0,
+   "trackingXl": 0,
    "scale": 1,
    "letters": "static",
    "case": "uppercase",
@@ -2049,7 +2271,8 @@
   "suits": "posters, sport, street food, campaigns: a tall, heavy condensed headline over a plain sans",
   "source": "wiv2",
   "expressive": false,
-  "bold": true
+  "bold": true,
+  "character": 2
  },
  {
   "id": "league-gothic",
@@ -2074,7 +2297,11 @@
    "scale": 1,
    "letters": "static",
    "case": "uppercase",
-   "leading": 0.9
+   "leading": 0.9,
+   "wdth": [
+    75,
+    100
+   ]
   },
   "text": {
    "family": "Hanken Grotesk",
@@ -2093,7 +2320,8 @@
   "suits": "editorial posters, events, craft drinks: a narrow, old-poster gothic",
   "source": "wiv2",
   "expressive": false,
-  "bold": true
+  "bold": true,
+  "character": 2
  },
  {
   "id": "antonio",
@@ -2114,12 +2342,16 @@
    ],
    "tech": 700,
    "stretch": "100%",
-   "tracking": 0.0,
-   "trackingXl": 0.0,
+   "tracking": 0,
+   "trackingXl": 0,
    "scale": 1,
    "letters": "static",
    "case": "uppercase",
-   "leading": 0.9
+   "leading": 0.9,
+   "wght": [
+    100,
+    700
+   ]
   },
   "text": {
    "family": "Manrope",
@@ -2138,7 +2370,8 @@
   "suits": "sport gear, outdoor and tech launches: a firm condensed sans in bold",
   "source": "wiv2",
   "expressive": false,
-  "bold": true
+  "bold": true,
+  "character": 2
  },
  {
   "id": "big-shoulders",
@@ -2164,7 +2397,11 @@
    "scale": 1,
    "letters": "static",
    "case": "uppercase",
-   "leading": 0.9
+   "leading": 0.9,
+   "wght": [
+    100,
+    900
+   ]
   },
   "text": {
    "family": "Archivo",
@@ -2183,7 +2420,8 @@
   "suits": "industrial brands, festivals, transport: a heavy, signage-like condensed face",
   "source": "wiv2",
   "expressive": false,
-  "bold": true
+  "bold": true,
+  "character": 3
  },
  {
   "id": "archivo-black",
@@ -2227,6 +2465,818 @@
   "suits": "streetwear, sneakers, energy drinks: a wide, black grotesk headline",
   "source": "wiv2",
   "expressive": false,
-  "bold": true
+  "bold": true,
+  "character": 2
+ },
+ {
+  "id": "bodoni-moda",
+  "class": "didone",
+  "kinds": {
+   "product": 3,
+   "service": 2
+  },
+  "moods": [
+   "refined",
+   "classic",
+   "bold"
+  ],
+  "display": {
+   "tech": 500,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 1,
+   "letters": "opsz",
+   "family": "Bodoni Moda",
+   "w": [
+    400,
+    500
+   ],
+   "opsz": [
+    6,
+    96
+   ],
+   "wght": [
+    400,
+    900
+   ]
+  },
+  "text": {
+   "family": "Albert Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "IBM Plex Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "fashion, beauty, jewellery, hotels: a razor-contrast didone (opsz sharpens it at headline size)",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "imbue",
+  "class": "didone-condensed",
+  "kinds": {
+   "product": 3,
+   "service": 2
+  },
+  "moods": [
+   "refined",
+   "bold",
+   "classic"
+  ],
+  "display": {
+   "tech": 500,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.02,
+   "scale": 1.15,
+   "letters": "opsz",
+   "family": "Imbue",
+   "w": [
+    400,
+    500
+   ],
+   "opsz": [
+    10,
+    100
+   ],
+   "leading": 0.95,
+   "wght": [
+    100,
+    900
+   ]
+  },
+  "text": {
+   "family": "Hanken Grotesk",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Azeret Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "perfume, fashion, wine, theatre: a tall, condensed didone that stacks headlines like a magazine cover",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "libre-caslon",
+  "class": "serif",
+  "kinds": {
+   "service": 3,
+   "product": 2
+  },
+  "moods": [
+   "classic",
+   "refined",
+   "trusted"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.015,
+   "trackingXl": -0.025,
+   "scale": 1.08,
+   "letters": "static",
+   "family": "Libre Caslon Display",
+   "w": [
+    400
+   ]
+  },
+  "text": {
+   "family": "Libre Franklin",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "DM Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "publishers, law and advisory firms, heritage brands: a bookish Caslon with real ink, not a template serif",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "hedvig",
+  "class": "serif",
+  "kinds": {
+   "service": 3,
+   "product": 2
+  },
+  "moods": [
+   "warm",
+   "calm",
+   "refined"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 1,
+   "letters": "opsz",
+   "family": "Hedvig Letters Serif",
+   "w": [
+    400
+   ],
+   "opsz": [
+    12,
+    24
+   ]
+  },
+  "text": {
+   "family": "Hedvig Letters Sans",
+   "w": [
+    400
+   ]
+  },
+  "mono": {
+   "family": "Fragment Mono",
+   "w": [
+    400
+   ]
+  },
+  "suits": "architects, ceramics, slow-living and wellness studios: a crisp, slightly odd serif with its own sans",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "piazzolla",
+  "class": "serif",
+  "kinds": {
+   "service": 2,
+   "product": 2
+  },
+  "moods": [
+   "classic",
+   "warm",
+   "trusted"
+  ],
+  "display": {
+   "tech": 500,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 1,
+   "letters": "opsz",
+   "family": "Piazzolla",
+   "w": [
+    400,
+    500
+   ],
+   "opsz": [
+    8,
+    30
+   ],
+   "wght": [
+    100,
+    900
+   ]
+  },
+  "text": {
+   "family": "Public Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Spline Sans Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "culture, wine, books, NGOs: an angular, sharp-serifed face with a lot of personality",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "eczar",
+  "class": "serif",
+  "kinds": {
+   "product": 2,
+   "service": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "warm",
+   "classic"
+  ],
+  "display": {
+   "tech": 500,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 0.98,
+   "letters": "wght",
+   "family": "Eczar",
+   "w": [
+    500
+   ],
+   "wght": [
+    400,
+    800
+   ]
+  },
+  "text": {
+   "family": "Instrument Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Red Hat Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "food, spirits, festivals, publishing: a muscular, calligraphic serif with high contrast",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "darker-grotesque",
+  "class": "grotesk-quirky",
+  "kinds": {
+   "product": 2,
+   "service": 2,
+   "software": 1
+  },
+  "moods": [
+   "refined",
+   "playful",
+   "bold"
+  ],
+  "display": {
+   "tech": 600,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 1.18,
+   "letters": "wght",
+   "family": "Darker Grotesque",
+   "w": [
+    600
+   ],
+   "leading": 0.92,
+   "wght": [
+    300,
+    900
+   ]
+  },
+  "text": {
+   "family": "Hanken Grotesk",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Space Mono",
+   "w": [
+    400
+   ]
+  },
+  "suits": "music, galleries, fashion, studios: a tall, low-x-height grotesque that looks drawn, not defaulted",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "pathway-extreme",
+  "class": "narrow-grotesk",
+  "kinds": {
+   "tech": 2,
+   "product": 2,
+   "software": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "technical",
+   "bold",
+   "precise"
+  ],
+  "display": {
+   "tech": 600,
+   "stretch": "75%",
+   "tracking": -0.015,
+   "trackingXl": -0.025,
+   "scale": 1.1,
+   "letters": "wdth",
+   "family": "Pathway Extreme",
+   "w": [
+    500,
+    600
+   ],
+   "opsz": [
+    8,
+    144
+   ],
+   "wdth": [
+    75,
+    100
+   ],
+   "wght": [
+    100,
+    900
+   ]
+  },
+  "text": {
+   "family": "Pathway Extreme",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "JetBrains Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "mobility, sports tech, logistics, tools: a compressed grotesque headline over its own normal width",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "sofia-xcond",
+  "class": "narrow-grotesk",
+  "kinds": {
+   "product": 2,
+   "gaming": 2,
+   "tech": 1,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "precise",
+   "technical"
+  ],
+  "display": {
+   "tech": 600,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.02,
+   "scale": 1.2,
+   "letters": "wght",
+   "family": "Sofia Sans Extra Condensed",
+   "w": [
+    600
+   ],
+   "leading": 0.92,
+   "wght": [
+    1,
+    1000
+   ]
+  },
+  "text": {
+   "family": "Sofia Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Azeret Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "sport, outdoor, events, transport: an extra-condensed sans that stays sentence case, not another Bebas",
+  "source": "wiv2",
+  "expressive": false,
+  "character": 2
+ },
+ {
+  "id": "krona-one",
+  "class": "wide",
+  "kinds": {
+   "tech": 2,
+   "gaming": 2,
+   "software": 1,
+   "product": 1
+  },
+  "moods": [
+   "technical",
+   "bold",
+   "precise"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.03,
+   "trackingXl": -0.04,
+   "scale": 0.78,
+   "letters": "static",
+   "family": "Krona One",
+   "w": [
+    400
+   ]
+  },
+  "text": {
+   "family": "Instrument Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Space Mono",
+   "w": [
+    400
+   ]
+  },
+  "suits": "hardware, audio, mobility, sci-fi games: a flat, extended grotesque with a 1970s instrument-panel feel",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "climate-crisis",
+  "class": "heavy",
+  "kinds": {
+   "service": 2,
+   "product": 2,
+   "gaming": 1
+  },
+  "moods": [
+   "bold",
+   "playful"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.02,
+   "scale": 0.82,
+   "letters": "YEAR",
+   "family": "Climate Crisis",
+   "w": [
+    400
+   ],
+   "YEAR": [
+    1979,
+    2050
+   ],
+   "axes": "'YEAR' 1979",
+   "case": "uppercase",
+   "leading": 0.9
+  },
+  "text": {
+   "family": "Work Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Martian Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "climate, activism, festivals, bold causes: an ultra-heavy face whose YEAR axis melts it (scroll it at level 5)",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "rubik-mono",
+  "class": "mono-display",
+  "kinds": {
+   "gaming": 3,
+   "product": 1,
+   "tech": 1
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "technical"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 0.72,
+   "letters": "static",
+   "family": "Rubik Mono One",
+   "w": [
+    400
+   ],
+   "case": "uppercase",
+   "leading": 0.95
+  },
+  "text": {
+   "family": "Rubik",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Kode Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "games, toys, arcades, skate: chunky monospaced caps over a rounded, calm text face",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "bagel",
+  "class": "soft-heavy",
+  "kinds": {
+   "product": 3,
+   "gaming": 1,
+   "service": 1
+  },
+  "moods": [
+   "playful",
+   "warm",
+   "friendly"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.02,
+   "scale": 0.92,
+   "letters": "static",
+   "family": "Bagel Fat One",
+   "w": [
+    400
+   ],
+   "leading": 0.95
+  },
+  "text": {
+   "family": "Onest",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "DM Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "snacks, bakeries, kids, ice cream: a doughy, fat display with a sober text face",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "shrikhand",
+  "class": "script-heavy",
+  "kinds": {
+   "product": 3,
+   "service": 1
+  },
+  "moods": [
+   "playful",
+   "warm",
+   "classic"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.015,
+   "scale": 0.9,
+   "letters": "static",
+   "family": "Shrikhand",
+   "w": [
+    400
+   ],
+   "leading": 0.98
+  },
+  "text": {
+   "family": "Hanken Grotesk",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Fragment Mono",
+   "w": [
+    400
+   ]
+  },
+  "suits": "diners, sweets, drinks, retro brands: a bouncy, italic fat face with real swagger (headlines only)",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "gasoek",
+  "class": "heavy",
+  "kinds": {
+   "product": 2,
+   "gaming": 2,
+   "service": 1
+  },
+  "moods": [
+   "bold",
+   "playful"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.02,
+   "scale": 0.84,
+   "letters": "static",
+   "family": "Gasoek One",
+   "w": [
+    400
+   ],
+   "case": "uppercase",
+   "leading": 0.92
+  },
+  "text": {
+   "family": "Public Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Red Hat Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "streetwear, music, K-culture, street food: a blocky, ink-squeezed heavy face",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "bungee",
+  "class": "signage",
+  "kinds": {
+   "gaming": 3,
+   "product": 2,
+   "tech": 1
+  },
+  "moods": [
+   "playful",
+   "bold",
+   "technical"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": 0,
+   "trackingXl": -0.01,
+   "scale": 0.8,
+   "letters": "static",
+   "family": "Bungee",
+   "w": [
+    400
+   ],
+   "case": "uppercase",
+   "leading": 0.95
+  },
+  "text": {
+   "family": "Archivo",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Kode Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "arcades, transport, signage, events: vertical-signage caps with personality, over a plain grotesque",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
+ },
+ {
+  "id": "dela-gothic",
+  "class": "heavy",
+  "kinds": {
+   "gaming": 2,
+   "product": 2,
+   "tech": 1
+  },
+  "moods": [
+   "bold",
+   "playful"
+  ],
+  "display": {
+   "tech": 400,
+   "stretch": "100%",
+   "tracking": -0.02,
+   "trackingXl": -0.03,
+   "scale": 0.82,
+   "letters": "static",
+   "family": "Dela Gothic One",
+   "w": [
+    400
+   ],
+   "leading": 0.95
+  },
+  "text": {
+   "family": "Albert Sans",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "mono": {
+   "family": "Space Mono",
+   "w": [
+    400
+   ]
+  },
+  "suits": "games, anime-adjacent brands, music, snacks: a dense, square heavy gothic with Japanese poster energy",
+  "source": "wiv2",
+  "expressive": true,
+  "character": 3
  }
 ]

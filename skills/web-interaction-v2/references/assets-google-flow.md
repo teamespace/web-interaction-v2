@@ -23,6 +23,7 @@ Yang bisa dibuat di Flow (per 2026-11):
 5. **Gambar (still / start-end frame)**:
    - Pilih mode gambar, isi prompt (aturan prompt di `assets.md` §3), pilih rasio (16:9 hero desktop, 9:16 kalau stage mobile butuh versi tegak), generate.
    - Untuk end frame yang konsisten: pakai gambar start sebagai referensi/ingredient, prompt "same camera, same light, same background; only <perubahan>".
+   - Edit Nano Banana tidak menjamin piksel lain identik: unduh, lalu `media_prep.sh diff start.png end.png diff.png` dan pastikan hanya area yang diminta berubah.
 6. **Video**:
    - **Frames to Video** untuk `scrub-clip` (start + end) dan `loop-clip` (start = end). Upload frame dari disk dengan `file_upload` (path absolut di `<build>/assets/raw/`), atau pilih gambar yang tadi dibuat di project.
    - Prompt gerak: "Locked-off camera, no camera movement. <subject> <one continuous motion>. Nothing else moves. No cuts."

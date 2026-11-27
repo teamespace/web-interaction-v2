@@ -7,7 +7,7 @@ A skill for AI coding agents (Claude Code, Codex, Cursor) that builds an interac
 
 Every build follows one layout system, so sections stay tidy and every interaction says clearly what it explains. Fonts are dealt from a curated pairing library (never Inter, Roboto, Poppins or the system look), and every subject on the page is a real asset: generated, supplied by the client, or a physically lit Three.js object, never an SVG drawing. A **creativity dial (1–5)** sets how far the result may move away from the reference. Images and video can be generated through the **OpenArt MCP**, **Google Flow driven by Claude in Chrome**, or **your own API keys** (OpenAI gpt-image, Gemini, fal).
 
-> **Status: 0.1.0.** Instructions and pattern notes are in Indonesian (the team's working language); the agent reads them fine and pages it builds default to English.
+> **Status: 0.2.0.** Instructions and pattern notes are in Indonesian (the team's working language); the agent reads them fine and pages it builds default to English.
 
 ## Install
 
@@ -92,6 +92,15 @@ The dial never relaxes the layout system, the story contract or the quality gate
 | A collection orbiting one hero object | `orbit-gallery` | The Immortals |
 | A playful brand universe | `depth-fly-through` | Superplay |
 
+Every pattern is scroll-driven: the section pins and scroll is the single source of truth, while drag, cursor, taps and arrow keys move the same timeline. Every HUD names what it measures (a title, named steps, a value with a unit).
+
+## Examples
+
+Test builds made with the skill (fictional brands, generated assets; the demo files are not part of this repo):
+
+- [Round 2: six brands, six scroll-driven sections](https://test-motion.pages.dev/wiv2-round-2/): binoculars (cursor-gaze-video, creativity 1), skincare shelf (object-shelf, 2), e-bike parts (pick-and-inspect, 3), record label (orbit-gallery, 4), festival (depth-fly-through, 5), kids' dental (brush-and-wiggle, 3).
+- [Round 1: one coffee roaster, five interactions](https://test-motion.pages.dev/lereng-roastery/) (creativity 1 to 5).
+
 ## What's inside
 
 ```
@@ -102,6 +111,7 @@ skills/web-interaction-v2/
 │   ├── creativity.md             # the 1–5 dial and the knobs it moves
 │   ├── layout-system.md          # story contract, explain layer, grid, 6 layout templates
 │   ├── typography.md             # dealt font pairings, banned faces, weights and sizes
+│   ├── grounds.md                # committed grounds (no muddy beige), light + grain, contrast, theme swaps
 │   ├── three-realism.md          # PBR lighting, materials, contact shadows for real-looking 3D
 │   ├── assets.md                 # asset types, prompt rules, route chooser
 │   ├── assets-openart.md         # route A: OpenArt MCP
@@ -110,10 +120,13 @@ skills/web-interaction-v2/
 │   ├── full-landing.md           # mode B: story order, rhythm, code structure
 │   └── quality-gate.md           # checklist + asset budget
 ├── library/type.json             # 44 font pairings (39 from rasya-taste-v4 + 5 expressive)
+├── library/palettes.json         # 64 palettes from rasya-taste-v4, mapped to the skill tokens, muddy grounds flagged
 ├── assets/starter/               # index.html, style.css (tokens + layout system), motion-core.js, kit.js, main.js, pointer-kit.js, split.js
 └── scripts/
     ├── check.mjs                 # automated layout, font, placeholder and runtime audit with screenshots
     ├── type.mjs                  # deals a font pairing and prints its <link> and :root tokens
+    ├── palette.mjs               # deals a palette and prints its :root colour tokens + section theme swaps
+    ├── color.mjs                 # OKLCH / contrast helpers for palette.mjs
     ├── lint_patterns.mjs         # contributors: validates every pattern file against the template
     ├── gen_image.py              # OpenAI / Gemini image generation (keys from env only)
     ├── gen_video.py              # Gemini / fal video generation (keys from env only)
@@ -123,7 +136,7 @@ skills/web-interaction-v2/
 ## Principles
 
 1. Pick the **lightest motion technique** that looks the same: CSS → Canvas 2D → video/sequence → Three.js → GLB. Light in technique, never in visuals: subjects are generated assets or realistic Three.js, never SVG drawings.
-2. Fonts are dealt from `library/type.json`, never picked by taste and never generic.
+2. Fonts and palettes are dealt (`library/type.json`, `library/palettes.json`), never picked by taste and never generic. Grounds commit: deep colour, clean tinted off-white, near-black or a photo plate, never a muddy beige.
 3. One engine: progress (scroll, pointer or time) → `range()` windows → easing → properties.
 4. Time-based motion (`damp` with `dt`), hand-written springs, fling velocity from the last 100 ms.
 5. Every section follows a lifecycle contract and stops when off screen.
@@ -137,7 +150,7 @@ skills/web-interaction-v2/
 
 ## Notes
 
-The font pairings marked `rasya-taste-v4` in `library/type.json` come from rasya-taste-v4, a fork of Taste Skill 2.5.1 by Leonxlnx (MIT); see NOTICE.md.
+The font pairings marked `rasya-taste-v4` in `library/type.json` and the palettes in `library/palettes.json` come from rasya-taste-v4, a fork of Taste Skill 2.5.1 by Leonxlnx (MIT); see NOTICE.md.
 
 References were dissected to learn techniques and numbers. No code from the reference sites is copied; every snippet is rewritten. Site names and work belong to their owners.
 

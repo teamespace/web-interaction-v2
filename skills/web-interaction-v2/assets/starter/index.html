@@ -30,33 +30,51 @@
   -->
 </head>
 <body>
+  <!-- Optional page nav slot (a link out of the page, e.g. back to an index). Fixed on the first column line;
+       pinned frames reserve its height so it never covers the eyebrow (references/layout-system.md §4).
+  <nav class="page-nav" aria-label="Site"><div class="grid"><a href="../">← All sections</a></div></nav>
+  -->
   <main>
     <!--
       One <section> per interaction. Every interactive section has the explain layer:
         .eyebrow   what/where (category, figure or step number)
         .headline  the claim, max ~8 words
         .explainer what to do + what you will see, max ~140 characters
-        .hint      the affordance ("Move your cursor"), fades after first use
-        .hud       live state: label · progress · counter
+        .hint      the affordance, always naming scroll ("Scroll or drag"), fades after first use;
+                 data-hint-touch / data-hint-reduced swap the text on touch screens / under reduced motion
+        .hud       optional live state that says what it measures, in one of three forms:
+                   .hud--steps (.hud__title · .hud__label · .hud__count value with a unit · .hud__steps named steps),
+                   .hud--readout (one line: title · label · value, no bar), or no HUD when a caption with
+                   data-state-label names the current state. A bar or ticks alone is not a HUD (check.mjs fails it).
       Layout template goes on the .grid: split | center | overlay | panel | chapters | track
       A section with a picker row (variant cards, choices): picker inside .copy + data-has-picker on the .grid.
       Images inside .stage / .media get draggable="false" (a native image drag cancels pointer swipes).
     -->
-    <section class="section" id="example" data-section="example" aria-labelledby="example-title">
-      <div class="grid" data-layout="split">
-        <div class="copy">
-          <p class="eyebrow" data-reveal>Fig. 01 — Placeholder</p>
-          <h1 id="example-title" class="headline headline--display" data-reveal style="--d:.08s">Replace this headline</h1>
-          <p class="explainer" data-reveal style="--d:.16s">Move your cursor over the object. It leans toward you and the bar shows how far.</p>
-          <span class="hint" data-hint>Move your cursor</span>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="example-object"></div>
-        </div>
-        <div class="hud" aria-live="polite">
-          <span class="hud__label" data-hud-label>Resting</span>
-          <span class="hud__bar" data-hud-bar></span>
-          <span class="hud__count" data-hud-count>00</span>
+    <!--
+      Interactive sections are pinned and scroll-driven (references/layout-system.md §7 "Scroll selalu ada"):
+      .section--pinned with --scroll-length = 100vh + 60–100vh per step; scrollDriver (kit.js) owns the progress,
+      drag / keys / clicks call seek / nudge; fitStage keeps the frame inside 100svh. A HUD says what it measures.
+    -->
+    <!-- Ground utilities (.ground-lit, .ground-grain) go on the .sticky frame, never on the tall pinned section. -->
+    <section class="section section--pinned" id="example" data-section="example" aria-labelledby="example-title" style="--scroll-length: 400vh">
+      <div class="sticky ground-lit ground-grain" style="--light-x: 72%; --light-y: 30%">
+        <div class="grid" data-layout="split">
+          <div class="copy">
+            <p class="eyebrow" data-reveal>Fig. 01 — Four views</p>
+            <h1 id="example-title" class="headline headline--display" data-reveal style="--d:.08s">Replace this headline</h1>
+            <p class="explainer" data-reveal style="--d:.16s">Scroll to turn the object through four views. Drag it or use the arrow keys to step back.</p>
+            <span class="hint" data-hint data-hint-reduced="Use ← → to turn">Scroll or drag</span>
+          </div>
+          <div class="stage" tabindex="0" role="group" aria-label="Object viewer: arrow keys change the view">
+            <div class="example-object" aria-hidden="true"></div>
+          </div>
+          <div class="hud hud--steps" aria-live="polite">
+            <span class="hud__title">View</span>
+            <span class="hud__label" data-hud-label>Front</span>
+            <span class="hud__bar" data-hud-bar></span>
+            <span class="hud__count" data-hud-count>Turned 0°</span>
+            <ol class="hud__steps"><li class="is-on" aria-current="step">Front</li><li>Profile</li><li>Back</li><li>Top</li></ol>
+          </div>
         </div>
       </div>
     </section>

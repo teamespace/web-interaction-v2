@@ -1,6 +1,6 @@
 {
   "name": "web-interaction-v2",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interactive landing pages (one section or a full landing) from 10 curated references, with a creativity dial, a tidy layout system and asset generation through OpenArt MCP, Google Flow or API keys.",
   "author": { "name": "teamespace", "url": "https://github.com/teamespace" },
   "homepage": "https://github.com/teamespace/web-interaction-v2",

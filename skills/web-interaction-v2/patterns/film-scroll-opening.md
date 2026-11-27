@@ -6,7 +6,7 @@
 | **Menjelaskan** | membuka dunia / membangun suasana sebelum produk: asal, tempat, atau semangat brand |
 | **Cocok untuk** | roaster kopi (kebun saat fajar), hotel / resort (jalan masuk), museum / galeri (lorong ke ruang pertama), parfum (lanskap asal bahan), peluncuran film / game |
 | **Template layout** | `chapters` (pinned; film full-bleed sebagai stage, judul kiri atas, hint bawah, HUD baris bawah, ruang berikutnya di belakang mask) |
-| **Trigger** | scroll (scrub murni) |
+| **Trigger** | scroll (scrub murni) · ←/→ / PageUp/PageDown dan tombol chapter di HUD yang menggeser posisi scroll |
 | **Teknik default** | Standard — `scrub-clip` all-intra yang di-scrub + portal CSS mask (`radial-gradient` dari CSS var `--hole`) |
 
 ## Story contract
@@ -19,7 +19,7 @@ eyebrow:   Fig. 00 — Before the first cup
 headline:  Morning starts on the slope
 explainer: Scroll to walk in. The film moves with you, then the frame opens.
 hint:      Scroll to enter
-hud:       Rolling · ▬▬────── · F 048      →  Inside · ▬▬▬▬▬▬── · 07/16
+hud:       Walk-in · Rolling · 2.0 s   →  Walk-in · Inside · 07/16 words    steps: 01 Slope · 02 Portal · 03 Room I (tombol)
 ```
 
 ## Anatomi
@@ -30,7 +30,8 @@ hud:       Rolling · ▬▬────── · F 048      →  Inside · ▬�
 4. Scroll 0–80% hero: film maju/mundur mengikuti scroll (target waktu di-damp, satu seek dalam satu waktu).
 5. Scroll 80–99% hero: lubang lingkaran tumbuh dari tengah. Di dalamnya sudah ada `.room` (ground `--ink`) yang di-mask `radial-gradient` dengan radius `--hole`. Saat penuh, mask dilepas (`is-arrived`).
 6. Statement di `.room` naik masuk bersamaan portal, lalu menyala kata per kata (28% → 100%), lalu keluar ke atas.
-7. HUD di atas semuanya: "Rolling · F 048" (frame film) → "Opening" → "Inside · 07/16" (kata menyala). Warna HUD dibalik saat di dalam ruang gelap.
+7. HUD `hud--steps` di atas semuanya: judul "Walk-in" (apa yang diukur), label Rolling → Opening → Inside, nilai dengan satuan (`2.0 s` waktu film, lalu `07/16 words` kata menyala), dan tiga chapter bernama (Slope · Portal · Room I) yang sekaligus tombol. Warna HUD, termasuk daftar chapter, dibalik saat di dalam ruang gelap.
+8. Progress dari `scrollDriver(ctx.el, { steps: 3 })`. Tombol chapter dan ←/→ / PageUp/PageDown (saat section ter-pin) memanggil `drive.seek(land)`; smooth scroll memutar film dan portal di antaranya, jadi tidak ada state kedua.
 
 Beda dengan R03: di sini semuanya satu section. R03 memakai dua section (hero + Room I dengan `margin-top: −100vh` dan counter-translate "pre-pin"); satu sticky lebih sederhana dan tidak bisa meleset.
 
@@ -53,6 +54,7 @@ Beda dengan R03: di sini semuanya satu section. R03 memakai dua section (hero + 
 | `lit` | `floor(range(r, .08, .66) · jumlahKata)`; warna `.5s cubic-bezier(.22,1,.36,1)`; mati = putih 28% | | easing R03 = token `--ease-out` |
 | `exit` | y − `range(r, .82, 1)` · .7vh, drift − r · .05vh | | |
 | Semua window | `range` R03 = `smoothstep(clamp(…))` | | di kode: helper `ss()` |
+| `land` (p section) | .30 / .648 / .92 | di dalam chapter | tujuan tombol/panah: film di tengah (judul sudah keluar) · portal setengah terbuka (h .9) · semua kata menyala sebelum exit (r .71). Rekomendasi kami |
 | Clip | `hero` / `hero-sm` di < 760px, webm vp9 + mp4, poster WebP `fetchpriority="high"` | ≤ 6 MB, 1920 / 960 all-intra | encoding R03 tidak diperiksa |
 | Lenis | lerp .075, wheel .95, touch 1.4 | | opsional, mati di reduced-motion |
 | Shader rim (Rich) | `e = dist + (fbm(uv·3.2 + t·drift) − .5) · .32 − radius`; band `1 − smoothstep(0, .16, e)`; bintang grid 70×, `uv / (.25 + p · 1.1)`, twinkle `.55 + .45 · sin(t·3 + h·50)`; DPR 1.5, `antialias: false` | | render hanya saat .001 < m < .999 |
@@ -104,8 +106,11 @@ Catatan rute: clip **butuh start + end frame** (OpenArt image2video dengan `endF
         <p class="explainer" data-layer>Scroll to walk in. The film moves with you, then the frame opens.</p>
       </div>
       <div class="caption"><span class="hint" data-hint>Scroll to enter</span></div>
-      <div class="hud"><span class="hud__label" data-hud-label>Rolling</span>
-        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>F 000</span></div>
+      <div class="hud hud--steps"><span class="hud__title">Walk-in</span>
+        <span class="hud__label" data-hud-label aria-live="polite">Rolling</span>
+        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>0.0 s</span>
+        <ol class="hud__steps" aria-label="Chapters"><li><button type="button" data-go="0">Slope</button></li>
+          <li><button type="button" data-go="1">Portal</button></li><li><button type="button" data-go="2">Room I</button></li></ol></div>
     </div>
     <div class="room" data-room>
       <div class="grid"><p class="headline full" data-statement>Every bag we roast begins on a slope at dawn, picked by hand and dried in the sun.</p></div>
@@ -127,8 +132,13 @@ Catatan rute: clip **butuh start + end frame** (OpenArt image2video dengan `endF
 [data-statement] .sw { color: color-mix(in oklab, var(--bg) 28%, transparent); transition: color .5s var(--ease-out); }
 [data-statement] .sw.is-lit { color: var(--bg); }
 [data-section="opening"] [data-layout] > .hud { z-index: 2; }
-.is-inside .hud { color: color-mix(in oklab, var(--bg) 64%, transparent); }
-.is-inside .hud__label { color: var(--bg); }
+.is-inside .hud { --ink-dim: color-mix(in oklab, var(--bg) 64%, transparent); --line: color-mix(in oklab, var(--bg) 22%, transparent); color: var(--ink-dim); }
+.is-inside :is(.hud__label, .hud__steps > li.is-on) { color: var(--bg); }
+/* chapter names in the HUD are buttons: the whole step (number + name) is the hit area */
+.hud__steps > li:has(button) { position: relative; padding-bottom: var(--s-2); }
+.hud__steps button { all: unset; cursor: pointer; }
+.hud__steps button::after { content: ""; position: absolute; inset: 0; }
+.hud__steps > li:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } /* li clips, so ring the li */
 .is-static [data-layout] { position: relative; min-height: 100svh; } /* the poster stays on the first screen */
 .is-static .room { position: relative; visibility: visible; min-height: 100svh; }
 ```
@@ -138,8 +148,8 @@ Jangan pasang `data-reveal` di `[data-layer]`: transform-nya bentrok dengan para
 ## Inti kode
 
 ```js
-import { defineSection, stickyProgress, range, clamp, damp, smoothstep } from './motion-core.js';
-import { hud, armHint, pad } from './kit.js';
+import { defineSection, range, clamp, damp, smoothstep } from './motion-core.js';
+import { hud, armHint, scrollDriver, pad } from './kit.js';
 import { splitText } from './split.js';
 
 const ss = (p, a, b) => smoothstep(range(p, a, b)); // R03 eases every window with smoothstep
@@ -148,19 +158,33 @@ const CONFIG = {
   filmEnd: 0.8,             // R03: the film finishes at 80% of the hero, the portal takes the rest
   follow: 17,               // damp lambda chasing the film time (= followToLambda(.25), R03 lerp)
   minSeek: 1 / 60,          // R03: skip seeks smaller than one 60 Hz frame
-  fps: 24,                  // clip frame rate, for the HUD frame counter
   titleSpan: 0.2, speeds: [0.95, 0.7, 0.5], titleFade: [0.06, 0.19], // R03 layered title exit
   portal: [0.8, 0.99],      // R03 portal window in hero progress
   enter: [0.42, 0.5, 0.45, 0.85], // R03 statement rise: offset, length, ×vh drop, opacity drop
   lit: [0.08, 0.66],        // R03 words light across this window of statement progress
   exit: [0.82, 1, 0.7, 0.05], // R03 statement leaves: window, ×vh lift, ×vh drift
+  land: [0.3, 0.648, 0.92], // section p a chapter button / arrow key scrolls to: mid-film · portal half open · all words lit (ours)
 };
 
 defineSection(document.querySelector('[data-section="opening"]'), (ctx) => {
   const $ = (s) => ctx.el.querySelector(s);
   const video = $('[data-film]'), room = $('[data-room]'), title = $('[data-title]'), statement = $('[data-statement]');
   const layers = [...ctx.el.querySelectorAll('[data-layer]')], { words } = splitText(statement);
-  const setHud = hud(ctx.el), used = armHint(ctx.el);
+  const setHud = hud(ctx.el), used = armHint(ctx.el), drive = scrollDriver(ctx.el, { steps: CONFIG.land.length });
+  const chapterAt = (p) => { // Slope (film) · Portal (opening) · Room I (statement lighting up)
+    const r = (p - CONFIG.heroEnd) / (1 - CONFIG.heroEnd);
+    return r >= CONFIG.lit[0] ? 2 : range(p, 0, CONFIG.heroEnd) >= CONFIG.portal[0] ? 1 : 0;
+  };
+  const go = (i) => ctx.reduced ? (i === 2 ? room : ctx.el).scrollIntoView() // not pinned: room is a plain second screen
+    : drive.seek(CONFIG.land[i]);    // other inputs only move the scroll; film, portal and words follow it
+  const onClick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); };
+  const onKey = (e) => {             // ←/→ and PageUp/PageDown step through chapters while the section is pinned
+    const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key], r = ctx.el.getBoundingClientRect();
+    const to = chapterAt(drive.p) + (d || 0);
+    if (!d || r.top > 1 || r.bottom < innerHeight - 1 || to < 0 || to > 2 || e.target.closest('input, textarea, select')) return;
+    e.preventDefault(); go(to);      // first/last chapter: the key falls through and the page scrolls on
+  };
+  ctx.el.addEventListener('click', onClick); addEventListener('keydown', onKey);
   if (ctx.small && video.dataset.srcMobile) video.src = video.dataset.srcMobile;
   let film = 0, lit = -1, ready = false;
 
@@ -172,7 +196,7 @@ defineSection(document.querySelector('[data-section="opening"]'), (ctx) => {
 
   return {
     update(dt) {
-      const p = stickyProgress(ctx.el), h = range(p, 0, CONFIG.heroEnd), H = innerHeight;
+      const p = drive.p, h = range(p, 0, CONFIG.heroEnd), H = innerHeight;
       const r = (p - CONFIG.heroEnd) / (1 - CONFIG.heroEnd); // statement progress, negative while the portal opens
       if (p > 0.04) used();
       // 1. film: scroll sets the target time, damp chases it, one seek in flight
@@ -199,31 +223,37 @@ defineSection(document.querySelector('[data-section="opening"]'), (ctx) => {
       statement.style.opacity = 1 - a * fade;
       const n = Math.floor(ss(r, ...CONFIG.lit) * words.length);
       if (n !== lit) { words.forEach((w, i) => w.classList.toggle('is-lit', i < n)); lit = n; } // only when it changes
-      const inside = r >= CONFIG.lit[0];
-      setHud(m < 0.01 ? 'Rolling' : inside ? 'Inside' : 'Opening', p,
-        inside ? `${pad(n)}/${pad(words.length)}` : `F ${pad(Math.round(video.currentTime * CONFIG.fps), 3)}`);
+      const ch = chapterAt(p); // HUD: what (title) · state · value with a unit · named chapter
+      setHud(['Rolling', 'Opening', 'Inside'][ch], p, ch === 2 ? `${pad(n)}/${pad(words.length)} words` : `${video.currentTime.toFixed(1)} s`, ch);
     },
     renderStatic() { // reduced motion: poster + title, then the room as a plain second screen, every word lit
       ctx.el.classList.add('is-static');
       words.forEach((w) => w.classList.add('is-lit'));
-      setHud('Still', 1, `${pad(words.length)}/${pad(words.length)}`);
+      setHud('Still', 1, `${pad(words.length)}/${pad(words.length)} words`, 2);
     },
-    destroy() { if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src); },
+    destroy() {
+      ctx.el.removeEventListener('click', onClick); removeEventListener('keydown', onKey);
+      if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+    },
   };
 });
 ```
 
 ## Mobile, touch & reduced-motion
 
-- Touch: scroll native menggerakkan film, portal, dan statement; tidak ada gesture lain. `.sticky` memakai `100svh` (aman dari address bar iOS, seperti R03).
+- Touch: scroll native menggerakkan film, portal, dan statement; tidak ada gesture lain. Tombol chapter di HUD bisa di-tap (hit area seluruh `li`; di HP hanya chapter aktif yang bernama, yang lain tampil sebagai nomor).
+- Keyboard: ←/→ dan PageUp/PageDown hanya diambil saat section ter-pin penuh dan masih ada chapter tujuan; di Slope/Room I tombol diteruskan ke browser. Tombol chapter adalah `<button>` asli (Tab + Enter). `.sticky` memakai `100svh` (aman dari address bar iOS, seperti R03).
 - HP memuat `film-m.mp4` (960, all-intra, lihat rute). R03 memakai `hero-sm` di < 760px; breakpoint starter 767px.
 - iOS: decode baru jalan setelah `play()` sekali, jadi `play().then(pause)`. Poster tetap tampil sampai frame pertama siap. Kalau seek tetap patah, turun ke rung Lite (`sequence` di canvas).
 - Feather mask dalam `vh` dan radius `hypot(w, h)` memastikan lubang menutup sudut layar di rasio apa pun, termasuk portrait.
-- Reduced-motion: `renderStatic` → section tidak pinned (CSS starter), poster + judul utuh di layar pertama, `.room` jadi layar kedua biasa tanpa mask dengan semua kata menyala, video tidak diunduh. Lenis tidak dinyalakan.
+- Reduced-motion: `renderStatic` → section tidak pinned (CSS starter), poster + judul utuh di layar pertama, `.room` jadi layar kedua biasa tanpa mask dengan semua kata menyala, video tidak diunduh. HUD "Walk-in · Still · 16/16 words" di chapter Room I; tombol chapter men-scroll ke layar poster (Slope/Portal) atau ke room (`scrollIntoView`), karena section tidak pinned. Lenis tidak dinyalakan.
 - Off-screen: `defineSection` menghentikan loop; video tidak pernah play, jadi tidak ada decode di latar.
 
 ## Jebakan
 
+- Tombol chapter yang men-set `video.currentTime` atau `--hole` langsung membuat dua state: scroll sedikit dan film meloncat balik. Semua input lain hanya `drive.seek(land)`; smooth scroll memutar film di antaranya dan guard seek di bawah tetap berlaku.
+- `drive.seekStep(i)` dan `drive.step` membagi section rata; chapter di sini tidak rata (film .576, portal sampai .74, room sisanya), jadi kode memakai `chapterAt()` dan `land` sendiri.
+- HUD frame `F 048` tidak berarti bagi penonton. Tampilkan satuan yang terbaca (`2.0 s`, `07/16 words`), `hud__title`, dan nama chapter. Saat di dalam ruang gelap, `--ink-dim` dan `--line` ikut dibalik di `.hud` supaya daftar chapter tetap terbaca.
 - Set `currentTime` tiap frame tanpa guard → antrian seek, film patah. R03: lerp ke target, seek hanya kalau Δ > 1/60 s dan `!video.seeking`.
 - Encoding video R03 tidak diperiksa. Dengan GOP normal, seek melompat ke keyframe terdekat. Selalu `media_prep.sh scrub` (all-intra, termasuk versi `-m.mp4` untuk HP).
 - Reduced-motion di R03 hanya dihormati sebagian: Lenis tetap aktif, video scrub dan portal tetap jalan. Di sini wajib `renderStatic`.

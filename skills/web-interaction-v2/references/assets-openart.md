@@ -18,7 +18,7 @@ Dipakai kalau sesi punya tool `openart_*` (server MCP OpenArt). MCP gambar/video
    curl -sL -o "<build>/assets/raw/<nama-deskriptif>.png" "<url>"
    ```
 7. **Rantai ke video.** Gambar hasil OpenArt bisa langsung jadi frame video: isi `startFrame`/`endFrame` dengan `{ "type": "image", "id": "resource:<id>", "label": "start" }` (handle dipakai apa adanya, tanpa `url`).
-8. **Post-process** dengan `scripts/media_prep.sh` (lihat `assets.md` §4).
+8. **Post-process** dengan `scripts/media_prep.sh` (lihat `assets.md` §4). Setelah image2image yang seharusnya mengubah satu area: `media_prep.sh diff` terhadap gambar sumber.
 
 ## Memilih model (cek ulang daftar saat runtime; model berganti cepat)
 
@@ -28,7 +28,7 @@ Peran, bukan nama tetap. Contoh di daftar per 2026-11-27:
 | --- | --- | --- |
 | Still fotorealistis, produk | kuat di material/cahaya | `gpt-image-2`, `nano-banana-pro`, `byte-plus-seedream-5-pro`, `flux-3-image` |
 | Varian konsisten (image2image) | patuh pada referensi | `nano-banana-2`, `gpt-image-2` (image2image), `kling-image-4` |
-| Cutout | latar polos rata (minta `#00FF00`), lalu `media_prep.sh key` | model mana pun; OpenArt belum menyediakan parameter latar transparan untuk gpt-image |
+| Cutout | latar polos rata (minta `#00FF00`; objek hijau/mint dengan bagian putih: `#0000FF`), lalu `media_prep.sh key` (`0x0000ff` untuk biru) | model mana pun; OpenArt belum menyediakan parameter latar transparan untuk gpt-image |
 | Draft murah / eksplorasi | kredit rendah | `gpt-image-2-5-flare`, `byte-plus-seedream-5-5`, `nano-banana-2-lite` |
 | Video scrub (start + end frame) | mode `image2video` dengan `endFrame` | `veo3-1`, `kling-v3`, `gemini-omni-1-2-flash` |
 | Loop (start = end) | sama, start dan end diisi gambar yang sama | `veo3-1`, `kling-v3` |

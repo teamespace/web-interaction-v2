@@ -9,7 +9,7 @@
 | **Trigger** | scroll (pinned) · drag/swipe horizontal dengan fling · tap kiri/kanan · tombol · panah keyboard |
 | **Teknik default** | Standard — CSS 3D: tiap halaman = rantai 2–3 strip bersarang (ilusi lengkung); Lite = 1 strip |
 
-R03 **tidak** punya swipe/drag: di kodenya tidak ada handler pointer untuk buku, "swipe" di HP hanyalah scroll sentuh. Pola ini menambahkan drag + fling + snap + keyboard, dan menjaga scroll tetap sinkron.
+R03 **tidak** punya swipe/drag: di kodenya tidak ada handler pointer untuk buku, "swipe" di HP hanyalah scroll sentuh. Pola ini menambahkan drag + fling + snap + keyboard, dan semua input itu menggeser posisi scroll (`scrollDriver` di `kit.js`), jadi scroll tetap satu-satunya state.
 
 ## Story contract
 
@@ -21,7 +21,7 @@ eyebrow:   Fig. 07 — The spring menu
 headline:  Four courses, one season
 explainer: Scroll to read the menu page by page, or swipe a page across with your finger.
 hint:      Scroll or swipe
-hud:       Mains · ▬▬▬▬▬──── · 02 / 04
+hud:       Menu · Mains · Spread 03 of 05   + langkah: 01 Cover · 02 Starters · 03 Mains · 04 Desserts · 05 Back
 ```
 
 ## Anatomi
@@ -31,8 +31,8 @@ Urutan yang dilihat penonton (mode pinned):
 1. Buku tertutup, miring 54° seperti tergeletak di meja, cover di tengah stage.
 2. Scroll 0 → 0.14: buku "ditegakkan" ke 14°. Scroll 0.12 → 0.24: cover terbuka dan buku bergeser setengah halaman sehingga spread berada di tengah.
 3. Tiap turn berikutnya (0.32–0.44, 0.52–0.64, 0.72–0.84): halaman kanan terangkat dari spine, **melengkung paling kuat di tengah turn**, lalu rebah di tumpukan kiri. Di antara turn ada jeda: spread diam dan bisa dibaca.
-4. Kapan saja: drag/swipe horizontal memegang halaman langsung; lepas → fling diproyeksikan lalu snap ke halaman terdekat (maks ±1 dari awal drag). Tap setengah kanan = maju, kiri = mundur. ←/→ saat buku fokus.
-5. HUD: nama spread (berganti di tengah turn) · bar posisi · counter.
+4. Kapan saja: drag/swipe horizontal memegang halaman langsung; lepas → fling diproyeksikan lalu snap ke halaman terdekat (maks ±1 dari awal drag). Tap setengah kanan = maju, kiri = mundur. ←/→ saat buku fokus. Setiap snap memarkir scrollbar di jeda spread tujuan (`drive.seek`, instan, tidak terlihat karena frame sticky), jadi scroll berikutnya melanjutkan dari halaman itu.
+5. HUD `hud--steps`: judul "Menu", nama spread (berganti di tengah turn), `Spread 03 of 05`, dan daftar nama spread (yang aktif menyala).
 
 Layer (belakang → depan): `.book-stage` (perspective) → `.book` (rotateX tilt + geser) → `.leaf` × N (translateZ tumpukan + rotateY di spine) → `.strip` bersarang (rotateY relatif = lengkung) → `.face--front` / `.face--back` (isi halaman, iris per strip) + `::after` bayangan facet → tombol prev/next → HUD.
 
@@ -40,7 +40,7 @@ Layer (belakang → depan): `.book-stage` (perspective) → `.book` (rotateX til
 
 | Parameter | Default (R03) | Rentang aman | Catatan |
 | --- | --- | --- | --- |
-| `--scroll-length` | 620vh | 400–620vh | Rumus R03: ±100vh per beat + 100 → 4 turn ≈ 500vh |
+| `--scroll-length` | 620vh | 400–620vh | rumus: `100vh + turn × 100vh` (4 turn = 500vh, ±100vh per spread). Kalau jumlah leaf berubah, ubah juga `turns` |
 | `turns` | `[[.12,.24],[.32,.44],[.52,.64],[.72,.84]]` | lebar 0.10–0.14, jeda ≥ 0.06 | R03: lebar 0.12, jeda 0.08. Jumlah window = jumlah leaf |
 | `tilt` / `tiltDeg` | range [0, 0.14]; kamera 0.95 → 0.24 rad dari top-down | 40–60° → 0–20° | di CSS jadi `rotateX` buku (54° → 14°). Mode tanpa pin langsung 14° |
 | geser buku | `x = −0.5 × (1 − turn0)` lebar halaman | | buku tertutup di tengah, spread terbuka di tengah |
@@ -85,6 +85,7 @@ Catatan rute: judul, nama hidangan, dan harga **selalu HTML** di dalam `<templat
 ## Markup
 
 ```html
+<!-- Pinned: --scroll-length = 100vh + turns * 100vh (4 turns = 500vh). One .leaf per window in CONFIG.turns. -->
 <section class="section section--pinned" id="book" data-section="book" style="--scroll-length: 500vh" aria-labelledby="book-title">
   <div class="sticky">
     <div class="grid" data-layout="center">
@@ -97,8 +98,7 @@ Catatan rute: judul, nama hidangan, dan harga **selalu HTML** di dalam `<templat
         <span class="hint" data-hint>Scroll or swipe</span>
       </div>
       <div class="stage book-stage">
-        <div class="book" data-book tabindex="0" role="group" aria-roledescription="book"
-          aria-label="Spring menu. Left and right arrow keys turn the page." data-spreads="Cover|Starters|Mains|Desserts|Back">
+        <div class="book" data-book tabindex="0" role="group" aria-roledescription="book" aria-label="Spring menu. Left and right arrow keys turn the page.">
           <div class="leaf" data-leaf>
             <template data-front><img class="page-art" src="assets/cover.webp" alt=""><p class="page-title">Spring</p></template>
             <template data-back><img class="page-art" src="assets/p01.webp" alt=""><p class="page-title">Starters</p></template>
@@ -108,8 +108,9 @@ Catatan rute: judul, nama hidangan, dan harga **selalu HTML** di dalam `<templat
         <button class="book-turn" data-turn="-1" aria-label="Previous page">←</button>
         <button class="book-turn" data-turn="1" aria-label="Next page">→</button>
       </div>
-      <div class="hud" aria-live="polite"><span class="hud__label" data-hud-label>Cover</span>
-        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>00 / 04</span></div>
+      <div class="hud hud--steps" aria-live="polite"><span class="hud__title">Menu</span><span class="hud__label" data-hud-label>Cover</span>
+        <span class="hud__bar" data-hud-bar></span><span class="hud__count" data-hud-count>Spread 01 of 05</span>
+        <ol class="hud__steps"><li>Cover</li><li>Starters</li><li>Mains</li><li>Desserts</li><li>Back</li></ol></div>
       <ol class="sr-only"><li>Starters: …</li><li>Mains: …</li><li>Desserts: …</li></ol>
     </div>
   </div>
@@ -140,9 +141,9 @@ CSS inti:
 ## Inti kode
 
 ```js
-import { defineSection, createSpring, stickyProgress, range, smoothstep, clamp, lerp } from './motion-core.js';
+import { defineSection, createSpring, range, smoothstep, clamp, lerp } from './motion-core.js';
 import { bindDrag } from './pointer-kit.js';
-import { hud, armHint, pad } from './kit.js';
+import { hud, armHint, scrollDriver, pad } from './kit.js';
 
 const CONFIG = {
   turns: [[0.12, 0.24], [0.32, 0.44], [0.52, 0.64], [0.72, 0.84]], // R03: scroll window per leaf
@@ -159,12 +160,11 @@ const CONFIG = {
 
 defineSection(document.querySelector('[data-section="book"]'), (ctx) => {
   const book = ctx.el.querySelector('[data-book]'), leaves = [...book.querySelectorAll('[data-leaf]')];
-  const names = book.dataset.spreads.split('|');                 // one name per spread = leaves + 1
+  const names = [...ctx.el.querySelectorAll('.hud__steps > li')].map((li) => li.textContent); // one per spread = leaves + 1
   const N = leaves.length, S = ctx.small ? Math.min(2, CONFIG.strips) : CONFIG.strips;
-  const pinned = ctx.el.classList.contains('section--pinned');
   const weight = Array.from({ length: S }, (_, k) => (k / Math.max(1, S - 1)) ** 0.8); // R03 bone falloff
   const wSum = weight.reduce((a, b) => a + b, 0) || 1;
-  const setHud = hud(ctx.el), used = armHint(ctx.el);
+  const setHud = hud(ctx.el), used = armHint(ctx.el), drive = scrollDriver(ctx.el); // scroll is the state
   book.style.setProperty('--S', S);
 
   // Each leaf becomes a chain of nested strips (a CSS bone chain); each strip shows its slice of both faces.
@@ -184,10 +184,10 @@ defineSection(document.querySelector('[data-section="book"]'), (ctx) => {
   const edges = [0, ...CONFIG.turns.flat(), 1];
   const restAt = (k) => (edges[2 * k] + edges[2 * k + 1]) / 2;   // progress inside the pause after turn k
   const fromScroll = (p) => CONFIG.turns.reduce((s, [a, b]) => s + smoothstep(range(p, a, b)), 0);
-  let lastP = -1, tiltK = pinned ? 0 : 1, pageW = 1, dragging = false, from = 0, drawn = -1;
+  let lastP = -1, tiltK = 0, pageW = 1, dragging = false, from = 0, drawn = -1;
 
   const render = () => {
-    const v = clamp(pos.value, 0, N);
+    const v = clamp(pos.value, 0, N), k = Math.round(v);
     if (Math.abs(v - drawn) < 1e-4) return; drawn = v;
     leaves.forEach((leaf, i) => {
       const n = clamp(v - i), bend = Math.sin(Math.PI * n);
@@ -195,19 +195,18 @@ defineSection(document.querySelector('[data-section="book"]'), (ctx) => {
       leaf.style.transform = `translateZ(${z.toFixed(2)}px) rotateY(${(-180 * n).toFixed(2)}deg)`;
       leaf.style.setProperty('--shade', (bend * CONFIG.shade).toFixed(3));
       const c = (bend * CONFIG.curl * (i === 0 ? CONFIG.coverStiffness : 1)) / wSum;   // + = the free edge lags
-      strips[i].forEach((s, k) => { if (k) s.style.transform = `rotateY(${(c * weight[k]).toFixed(2)}deg)`; });
+      strips[i].forEach((s, j) => { if (j) s.style.transform = `rotateY(${(c * weight[j]).toFixed(2)}deg)`; });
     });
     book.style.transform = `rotateX(${lerp(...CONFIG.tiltDeg, tiltK).toFixed(2)}deg) translateX(${(-25 * (1 - clamp(v))).toFixed(2)}%)`;
-    setHud(names[Math.round(v)], v / N, `${pad(Math.round(v))} / ${pad(N)}`);
+    setHud(names[k], v / N, `Spread ${pad(k + 1)} of ${pad(N + 1)}`, k);
   };
 
-  // Snap to spread k. Pinned: also park the scrollbar in that spread's pause (invisible, the frame is sticky).
+  // Snap to spread k, then park the scrollbar in that spread's pause (instant: the frame is sticky, so it is invisible).
   const go = (k, vel = 0) => {
     k = clamp(Math.round(k), 0, N);
     pos.set(k); pos.kick(vel);
-    if (ctx.reduced) { pos.snap(k); render(); return; }
-    const r = ctx.el.getBoundingClientRect(), len = r.height - innerHeight;
-    if (pinned && len > 0) { lastP = restAt(k); window.scrollTo({ top: scrollY + r.top + lastP * len, behavior: 'instant' }); }
+    if (ctx.reduced) { pos.snap(k); render(); return; }          // reduced motion: no pin, the book itself is the state
+    drive.seek(restAt(k), { smooth: false }); lastP = drive.p;
   };
   const unbind = bindDrag(book, {
     onStart: () => { from = Math.round(pos.target); },
@@ -229,7 +228,7 @@ defineSection(document.querySelector('[data-section="book"]'), (ctx) => {
 
   return {
     update(dt) {
-      const p = pinned ? stickyProgress(ctx.el) : lastP;
+      const p = drive.p;
       if (Math.abs(p - lastP) > 2e-3) {                          // the reader scrolled: scroll owns the book again
         lastP = p; drawn = -1;
         tiltK = smoothstep(range(p, ...CONFIG.tilt));
@@ -246,22 +245,23 @@ defineSection(document.querySelector('[data-section="book"]'), (ctx) => {
 });
 ```
 
-Tanpa class `section--pinned` (mis. landing yang sudah punya banyak section pinned), pola ini jadi buku bebas: tilt langsung 14°, hanya drag, tap, tombol, dan keyboard. Kodenya sama.
+Nama spread hanya ditulis sekali, di `<li>` HUD; kode membacanya dari sana (`names`), jadi HUD dan buku tidak bisa berbeda. Section selalu pinned (prinsip 4 di `SKILL.md`): pengunjung yang hanya scroll tetap membaca seluruh buku.
 
 ## Mobile, touch & reduced-motion
 
-- Touch: `touch-action: pan-y` di stage. Gerak vertikal tetap scroll (dan tetap membalik halaman di mode pinned); gerak horizontal ditangkap `bindDrag` setelah ±10 px. Kalau browser mengambil gesture sebagai scroll, `pointercancel` → velocity 0 → snap ke halaman terdekat.
+- Touch: `touch-action: pan-y` di stage. Gerak vertikal tetap scroll (dan membalik halaman); gerak horizontal ditangkap `bindDrag` setelah ±10 px. Kalau browser mengambil gesture sebagai scroll, `pointercancel` → velocity 0 → snap ke halaman terdekat.
 - Tap setengah kanan/kiri buku dan tombol ←/→ 48 px untuk yang tidak mau swipe (target ≥ 44 px).
 - HP: maks 2 strip. Spread 4:3 di layar 390 px membuat halaman ±180 px lebar, jadi isi halaman = satu gambar besar + satu judul; teks panjang ada di `ol.sr-only` atau di bawah section.
-- Keyboard: buku fokus (`tabindex="0"`), ←/→/Home/End. HUD `aria-live` membacakan nama spread. Strip hasil kloning `aria-hidden`, karena isi tiap halaman terduplikasi 2 × S kali di DOM.
-- Reduced-motion: `renderStatic` → buku rata, terbuka di spread pertama; drag, tap, tombol, dan keyboard langsung lompat tanpa animasi; starter mematikan pin.
+- Keyboard: scroll halaman (spasi, PageDown) membalik halaman; buku fokus (`tabindex="0"`) menerima ←/→/Home/End, yang juga memindah scrollbar. HUD `aria-live` membacakan nama spread. Strip hasil kloning `aria-hidden`, karena isi tiap halaman terduplikasi 2 × S kali di DOM.
+- Reduced-motion: starter melepas pin; `renderStatic` → buku rata, terbuka di spread pertama; drag, tap, tombol, dan keyboard langsung lompat tanpa animasi dan tanpa menggeser scroll (tidak ada pin untuk disinkronkan).
 - `defineSection` menghentikan loop di luar layar; `render()` juga melewati frame yang tidak berubah.
 
 ## Jebakan
 
-- Klaim "buku bisa di-swipe" di R03 tidak didukung kode: halaman hanya membalik oleh scroll. Kalau drag ditambahkan tanpa sinkron scroll, wheel berikutnya menarik buku kembali ke halaman versi scroll. Itu sebabnya `go()` memindah scrollbar ke jeda spread tujuan dengan `behavior: 'instant'`.
-- Dengan Lenis aktif, `window.scrollTo` dilawan Lenis. Pakai `lenis.scrollTo(y, { immediate: true })`.
-- Jumlah window di `turns` harus sama dengan jumlah leaf, dan `data-spreads` berisi leaf + 1 nama.
+- Klaim "buku bisa di-swipe" di R03 tidak didukung kode: halaman hanya membalik oleh scroll. Kalau drag ditambahkan tanpa sinkron scroll, wheel berikutnya menarik buku kembali ke halaman versi scroll. Itu sebabnya `go()` memindah scrollbar ke jeda spread tujuan dengan `drive.seek(restAt(k), { smooth: false })`, lalu mencatat `lastP` supaya lompatan itu tidak dibaca sebagai scroll pembaca.
+- Dengan Lenis aktif, `window.scrollTo` (di dalam `seek`) dilawan Lenis. Pakai `lenis.scrollTo(y, { immediate: true })`.
+- Jangan pakai `seek` halus untuk snap: smooth-scroll melewati window turn di antaranya dan buku ikut membalik bolak-balik melawan spring.
+- Jumlah window di `turns` harus sama dengan jumlah leaf, dan HUD punya leaf + 1 `<li>` (satu per spread, termasuk cover dan belakang).
 - Leaf yang sejajar tanpa `translateZ` berkedip (z-fighting), terutama di Safari. Jangan set `stackGap` 0.
 - `overflow`, `filter`, `opacity < 1`, atau `clip-path` pada `.book`, `.leaf`, `.strip` memaksa flatten dan lengkung hilang. Taruh efek seperti itu di `.face`.
 - Strip yang miring meninggalkan celah rambut antar facet; CSS di atas menumpuk strip anak 0.5 px.
